@@ -29,3 +29,7 @@ Notes limited to collection conditions or errors: ______
 Before handover: Confirm that every listed file exists; each event export has its query or filters; capture times are distinct from event times; configuration observations are identified as point-in-time; hashes match the retained files; access is restricted; and no password, token, secret value, or shared access signature URL is included.
 
 Verified course plan date: 2026-10-21
+For the access exercise, record the exact approved container resource ID and
+its separate container-role-assignments.json observation. The RG export does
+not enumerate descendant grants. Record group-membership and alternate
+credential-path checks separately; do not infer them from assignment lists.

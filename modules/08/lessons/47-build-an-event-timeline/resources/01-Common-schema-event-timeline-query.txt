@@ -2,12 +2,24 @@ Azure Cloud Security: Identity, Data and Monitoring — Lesson 47: Build an Even
 Resource: Common-schema event timeline query
 Purpose: Combine available Azure control-plane, Microsoft Entra sign-in, and blob data-access records into one time-ordered result.
 
-let WindowStart = ago(24h);
-let WindowEnd = now();
+Before execution replace all placeholders, inspect each table schema and confirm
+that you may query these exact resources and identity. Use the test user's
+Entra object ID (not UPN, VM principal or caller IP) for the sign-in filter.
+AzureActivity here concerns the approved resource group; SigninLogs concerns
+only the selected identity; blob logs concern only the approved storage account
+and its service children. These are separate evidence boundaries, not proof
+that every event shares an actor or correlation ID. URI query strings are omitted.
+
+let WindowStart = datetime(<approved-start-UTC>);
+let WindowEnd = datetime(<approved-end-UTC>);
+let LabGroupId = "<resource-group-resource-id-without-trailing-slash>";
+let StorageId = "<storage-account-resource-id-without-trailing-slash>";
+let TestUserObjectId = "<test-user-Entra-object-id>";
 union isfuzzy=true
 (
     AzureActivity
     | where TimeGenerated between (WindowStart .. WindowEnd)
+    | where _ResourceId =~ LabGroupId or _ResourceId startswith strcat(LabGroupId, "/")
     | project EventTimeUtc=TimeGenerated, IngestedAt=ingestion_time(),
         Source="AzureActivity",
         Actor=tostring(Caller),
@@ -20,6 +32,7 @@ union isfuzzy=true
 (
     SigninLogs
     | where TimeGenerated between (WindowStart .. WindowEnd)
+    | where UserId =~ TestUserObjectId
     | project EventTimeUtc=TimeGenerated, IngestedAt=ingestion_time(),
         Source="SigninLogs",
         Actor=tostring(UserPrincipalName),
@@ -32,17 +45,24 @@ union isfuzzy=true
 (
     StorageBlobLogs
     | where TimeGenerated between (WindowStart .. WindowEnd)
+    | where _ResourceId =~ StorageId or _ResourceId startswith strcat(StorageId, "/")
     | project EventTimeUtc=TimeGenerated, IngestedAt=ingestion_time(),
         Source="StorageBlobLogs",
         Actor=coalesce(tostring(RequesterObjectId), tostring(RequesterUserName), tostring(CallerIpAddress)),
         Operation=tostring(OperationName),
         Result=strcat(tostring(StatusCode), " ", tostring(StatusText)),
-        Resource=tostring(Uri),
+        Resource=strcat(tostring(parse_url(Uri).Host), tostring(parse_url(Uri).Path)),
         CorrelationId="",
         EventId=tostring(RequestIdHeader)
 )
 | extend IngestionDelay=IngestedAt - EventTimeUtc
 | order by EventTimeUtc asc
 | project EventTimeUtc, IngestedAt, IngestionDelay, Source, Actor, Operation, Result, Resource, CorrelationId, EventId
+
+`isfuzzy=true` may permit a missing source at resolution time; it does not
+validate schemas or guarantee complete evidence. Record warnings and sources
+actually present. A missing source is not proof of no events. Do not remove
+scope filters just to obtain results. These queries have not been executed
+against a live tenant as part of the repository's local checks.
 
 Verified course plan date: 2026-10-21

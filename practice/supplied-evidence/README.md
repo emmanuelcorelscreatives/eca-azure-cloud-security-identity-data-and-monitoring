@@ -46,3 +46,14 @@ only A01; they do not prove no other direct or inherited assignments exist.
 No broader containment is justified by this bounded case. Keep all original
 fictional records, document the limits and escalate any live mismatch under
 separate approval. Supplied-evidence work does not certify tenant readiness.
+
+## Checker boundary
+
+The checker reads E6 directly from `exercise-scope.txt`; keep its explicit
+field labels and synthetic-only boundary. Missing, duplicate, malformed or
+incompatible authorization fields fail. It compares the declared window,
+controller, requester and dummy object with the supplied records. Its fixed
+container/sequence constraints describe this one fictional case, not an
+authorization policy engine. It cannot authenticate approval or prove a real
+tenant, account, operator or container identity. Run the offline regression
+suite from the repository root with `python3 -B tests/test_observed_repairs.py`.

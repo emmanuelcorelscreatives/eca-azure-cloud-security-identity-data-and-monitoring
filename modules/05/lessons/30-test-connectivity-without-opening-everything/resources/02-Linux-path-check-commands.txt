@@ -15,8 +15,20 @@ Only if the DNS lookup returned an address:
 ip="$(getent ahostsv4 "$host" | awk 'NR==1 {print $1}')"
 ip route get "$ip"
 curl -sS -o /dev/null -w 'HTTP %{http_code}\n' "https://$host/"
-out="$(mktemp -d)/$blob"
+# Never map an arbitrary remote blob key to a local filesystem path.
+umask 077
+output_dir="$(mktemp -d)" || { printf 'Cannot create private download directory.\n' >&2; exit 1; }
+out="$output_dir/dummy-download.bin"
 az storage blob download --account-name "$account" --container-name "$container" --name "$blob" --file "$out" --auth-mode login
+
+The private download directory is printed here so you can retain the result in
+an approved restricted evidence location. After preserving the required checks,
+remove only this download file and its empty temporary directory:
+printf 'Local dummy download: %s\n' "$out"
+# If the file exists, remove it before removing its directory.
+# rm -- "$out"
+# rmdir -- "$output_dir"
+Do not run cleanup until you have recorded the local-file check.
 
 Keep each client’s genuine output with its source and test time. Do not paste tokens, secrets, or sensitive blob contents into the record.
 
