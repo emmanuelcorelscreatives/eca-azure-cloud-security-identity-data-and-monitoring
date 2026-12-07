@@ -1,0 +1,24 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 22: Distinguish Management and Data Access
+Resource: Management and blob-access comparison
+Purpose: Help distinguish the two operations demonstrated without confusing a data-role assignment with account-key access.
+
+Lab storage account: __________
+Dummy container: __________
+Dummy blob: __________
+
+Management operation: change a harmless storage account tag.
+Signed-in identity: __________
+Management role and assignment scope: __________
+Actual tag outcome: __________
+
+Data operation: list the container and download the dummy blob.
+Authentication method selected: Microsoft Entra user account
+Blob data role before the container-scoped assignment, including inherited and group assignments: __________
+Actual result before assignment: __________
+Data role assigned: Storage Blob Data Reader
+Assignment scope: dummy container
+Actual result after assignment becomes effective: __________
+
+Interpretation: A successful management operation does not, by itself, prove an identity-based blob read is permitted. If account keys are used, describe that as a different access route.
+
+Verified course plan date: 2026-10-21

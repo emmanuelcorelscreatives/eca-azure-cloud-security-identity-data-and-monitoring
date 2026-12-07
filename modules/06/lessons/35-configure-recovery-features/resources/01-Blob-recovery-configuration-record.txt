@@ -1,0 +1,26 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 35: Configure Recovery Features
+Resource: Blob recovery configuration record
+Purpose: Record the chosen account-level recovery settings, verification evidence, limitations, and cost assumptions.
+
+Storage account: __________
+Dummy container: __________
+Account type: __________
+Hierarchical namespace setting checked: __________
+Region / redundancy / access tier: __________ / __________ / __________
+Portal review date and time: __________
+Configuration owner: __________
+
+Control | Intended setting | Scope | Retention or expiry | Saved value observed | Evidence location
+Blob soft delete | Enabled | Storage account | 7 days | __________ | __________
+Container soft delete | Enabled | Storage account | 7 days | __________ | __________
+Blob versioning | Enabled if supported by this account | Storage account | No seven-day version expiry is established by soft-delete settings | __________ | __________
+
+If a control is unavailable, record the account capability checked and the available setting: __________
+
+Limitations to review: Retention windows end. Blob and container soft delete cover different deletion mistakes. Earlier versions can accumulate without a suitable lifecycle rule. These controls do not replace a separately planned backup and recovery process.
+
+Cost estimate: Azure pricing calculator inputs—region __________; redundancy __________; access tier __________; estimated retained soft-deleted data __________; estimated previous-version data __________; estimated operations __________. Estimated cost __________; estimate date __________. Review whether a lifecycle rule is needed, and check its expiry against the required recovery window.
+
+Deletion and restore test: reserved for the next lesson.
+
+Verified course plan date: 2026-10-21

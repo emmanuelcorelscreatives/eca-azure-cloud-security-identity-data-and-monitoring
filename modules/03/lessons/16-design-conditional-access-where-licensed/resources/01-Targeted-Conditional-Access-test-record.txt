@@ -1,0 +1,44 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 16: Design Conditional Access Where Licensed
+Resource: Targeted Conditional Access test record
+Purpose: Plan a narrow MFA policy and record observed report-only and, if authorized, enforcement results.
+
+Tenant and authorization: ____________________
+Policy name: ____________________
+Covered-user licensing confirmed by: ____________________
+Policy-management permission confirmed by: ____________________
+Sign-in log access confirmed by: ____________________
+Security defaults status and approved transition, if relevant: ____________________
+Included test account or approved test group: ____________________
+If using a group, membership checked at: ____________________
+Excluded designated emergency access accounts: ____________________
+Independent administrative recovery path confirmed by: ____________________
+Target application: ____________________
+Grant requirement: ____________________
+Initial policy state: ____________________
+
+Report-only targeted sign-in
+Account: ____________________  Time and time zone: ____________________
+Application shown in sign-in event: ____________________
+Sign-in event reference or saved export: ____________________
+Named policy and report-only result shown: ____________________
+Authentication details observed: ____________________
+Other policies relevant to interpretation: ____________________
+
+Report-only untargeted sign-in, if an authorized second test account is available
+Account: ____________________  Time and time zone: ____________________
+Application shown in sign-in event: ____________________
+Sign-in event reference or saved export: ____________________
+Named policy result shown: ____________________
+
+Enforcement test, only if approved
+Approver and recovery-path check: ____________________
+Time policy changed to On: ____________________
+Fresh test sign-in time and event reference: ____________________
+Policy result: ____________________
+MFA request observed, or requirement already satisfied: ____________________
+Sign-in outcome: ____________________
+Unexpected behavior and rollback action, if any: ____________________
+Final approved policy state and time confirmed: ____________________
+Open questions or scope mismatches to investigate: ____________________
+
+Verified course plan date: 2026-10-21

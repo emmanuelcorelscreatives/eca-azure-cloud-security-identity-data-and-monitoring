@@ -1,0 +1,23 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 19: Separate Entra Roles from Azure Roles
+Resource: Directory and resource access comparison
+Purpose: Record the two assignment checks without assuming that either kind of role grants the other.
+
+Test identity: __________
+
+Directory check
+Microsoft Entra role inspected: __________
+Assignment observed for this identity: __________
+Evidence or reference: __________
+Directory-administration conclusion supported by that evidence: __________
+
+Azure resource check
+Training resource group: __________
+Identity selected in Access control (IAM) > Check access: __________
+Azure access observed: __________
+Assignment source, including group or broader scope if shown: __________
+Evidence or reference: __________
+Resource-access conclusion supported by that evidence: __________
+
+Keep the two conclusions separate. Record only assignments and sources actually shown in the authorized environment.
+
+Verified course plan date: 2026-10-21

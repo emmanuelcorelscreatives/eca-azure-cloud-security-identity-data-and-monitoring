@@ -1,0 +1,22 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 31: Choose the Data-Access Method
+Resource: Blob access-method decision worksheet
+Purpose: Record the lab’s chosen access method and the reason for any exception.
+
+Storage account: __________
+Private container: __________
+Requesting user or workload identity: __________
+Required operation, such as list or read: __________
+Intended permission scope: __________
+Normal lab method: Microsoft Entra identity-based blob access.
+Why this method fits: The request uses a reviewable principal and a scoped blob data permission; no account key or SAS needs to be distributed for routine access.
+Read-only check in Azure Cloud Shell Bash:
+read -r -p 'Storage account name: ' ACCOUNT
+read -r -p 'Private container name: ' CONTAINER
+az storage blob list --account-name "$ACCOUNT" --container-name "$CONTAINER" --auth-mode login --query "[].name" --output table
+Record the actual response and the signed-in identity: __________
+Account-key exception, if any: dependency __________; credential owner __________; protection and rotation owner __________. An account key is not a container-scoped grant to one reader.
+SAS exception, if any: recipient __________; limited purpose __________; credential owner __________. Record whether the intended SAS would depend on an account key or user delegation. Do not put a generated token in this worksheet.
+Network path used by the client: __________. Record network failure separately from authorization failure.
+References: https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory ; https://learn.microsoft.com/en-us/azure/storage/common/authorize-data-access ; https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview
+
+Verified course plan date: 2026-10-21

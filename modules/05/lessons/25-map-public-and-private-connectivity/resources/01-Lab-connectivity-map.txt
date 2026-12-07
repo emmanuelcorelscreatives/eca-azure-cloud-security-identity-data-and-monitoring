@@ -1,0 +1,15 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 25: Map Public and Private Connectivity
+Resource: Lab connectivity map
+Purpose: Record observed endpoints and routes without confusing network reachability with permission.
+
+For each request, complete one row. Leave unknowns as unknown rather than assuming a connection.
+
+Request | Actual client | Destination resource and endpoint | Client's starting network | Observed public address or private endpoint | Relevant network setting | Route observed, planned, or unknown? | Identity used | Required permission | Evidence or portal page checked
+Administrator to Azure portal | | | | | | | | |
+Administrator to virtual machine | | | | | | | | |
+Workload to blob storage | | | | | | | | |
+Workload to key vault | | | | | | | | |
+
+Diagram check: Represent the virtual machine inside its subnet. Draw a public IP association only if one is attached. Draw a private endpoint route only if its connection and the client's route support it. Keep the administrator's portal route distinct from any route into the virtual machine. For every claimed access path, record network reachability and identity permission separately.
+
+Verified course plan date: 2026-10-21

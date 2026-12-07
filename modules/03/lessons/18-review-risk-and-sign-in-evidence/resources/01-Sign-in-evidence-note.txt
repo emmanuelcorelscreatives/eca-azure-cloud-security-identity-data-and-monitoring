@@ -1,0 +1,27 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 18: Review Risk and Sign-In Evidence
+Resource: Sign-in evidence note
+Purpose: Separate observed sign-in fields, analyst questions, and licensed risk findings for one authorized record.
+
+Record source: Microsoft Entra sign-in log
+Sign-in category:
+User or identity as displayed:
+Event date and time, including time zone:
+Application:
+Resource, if displayed:
+Recorded status:
+Failure reason or error code, if displayed:
+Authentication steps and recorded results, if displayed:
+Conditional Access result, if available:
+IP address and displayed location, if relevant:
+Device details, if relevant:
+Request ID or correlation ID:
+
+Observations: Copy only fields shown in this record.
+
+Interpretation or question to check: State what seems unusual and what authorized activity you would compare it with. Do not present an inference as a recorded result.
+
+Separate Identity Protection finding, if genuinely available: Detection type, time, state, and linked identity as displayed. Explain which visible details connect it to this sign-in. If none was inspected, leave this section blank.
+
+Handling: Keep passwords, tokens, and unnecessary personal information out of the note.
+
+Verified course plan date: 2026-10-21

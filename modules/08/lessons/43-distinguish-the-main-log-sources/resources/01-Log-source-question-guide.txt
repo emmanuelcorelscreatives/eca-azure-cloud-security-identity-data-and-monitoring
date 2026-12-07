@@ -1,0 +1,19 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 43: Distinguish the Main Log Sources
+Resource: Log-source question guide
+Purpose: A quick reference for choosing the first source to inspect without treating one event as proof of another.
+
+Question: Who changed an Azure role assignment at a resource-group scope?
+Start with: The subscription Activity Log. Check the relevant subscription, time range, scope, operation, status, and caller. A role-assignment write or delete is a management operation, not evidence of subsequent blob access.
+
+Question: Did a user or workload authenticate?
+Start with: Microsoft Entra Sign-in logs. Select the sign-in view appropriate to the identity. Check time, application, result, and available failure details. Authentication does not, by itself, prove authorization or resource use.
+
+Question: Was a user or group changed in the directory?
+Start with: Microsoft Entra Audit logs. Check the directory activity, actor, target, time, and result. Group membership changes and Azure role-assignment changes are different events.
+
+Question: Was a blob read requested, and what was its result?
+Start with: Blob resource logs, when collected and accessible. Look for StorageBlobLogs in a resource-specific table or AzureDiagnostics in Azure diagnostics mode. Check the operation, time, resource, and recorded result. A read request is not automatically a successful read.
+
+If an expected record is absent, recheck source, scope, time range, collection, log access, and arrival before concluding that the action did not happen.
+
+Verified course plan date: 2026-10-21

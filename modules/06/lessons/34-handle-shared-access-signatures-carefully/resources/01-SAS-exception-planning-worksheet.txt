@@ -1,0 +1,20 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 34: Handle Shared Access Signatures Carefully
+Resource: SAS exception planning worksheet
+Purpose: Specify a limited storage-access exception and its matching revocation action without recording a usable credential.
+
+Task and intended recipient: ____________________
+Storage account and exact blob or container scope: ____________________
+Why routine identity-based access does not meet this short task: ____________________
+SAS type and signing method: ____________________
+Permissions required, with a reason for each: ____________________
+Start time and time zone: ____________________
+Expiry time and time zone: ____________________
+Allowed protocol: HTTPS only
+Known stable recipient IP, if a restriction is appropriate: ____________________
+Planned end of access: expiry / earlier revocation
+Revocation plan by signing method: User delegation SAS — revoke user delegation keys for the account if access must stop before expiry, accounting for other affected tokens. Service SAS referencing a stored access policy — change or delete that policy, accounting for other associated tokens. Account SAS or account-key-signed service SAS without a stored access policy — regenerate the signing account key after assessing dependent applications.
+Owner who can authorize the chosen revocation: ____________________
+Dependency or interruption to check before revocation: ____________________
+Never paste a SAS token, SAS URL, account key, or connection string into this worksheet.
+
+Verified course plan date: 2026-10-21

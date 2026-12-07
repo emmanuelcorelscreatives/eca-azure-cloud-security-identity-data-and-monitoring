@@ -1,0 +1,14 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 37: Separate Secrets, Keys and Certificates
+Resource: Key Vault object choice record
+Purpose: Record the reason for choosing a vault object for the dummy workload credential.
+
+Workload requirement: Retrieve a small text value.
+Chosen object type: Key Vault secret.
+Reason: The workload needs to read the value, not request a cryptographic key operation or use a certificate identity.
+Proposed object name: lab-dummy-credential
+Harmless example value: training-only-not-a-real-password
+Object status (mark one): Proposed / Created
+If Created, record the vault and the observed object name: ____________________
+For another requirement, ask: Must the application retrieve text, request a cryptographic operation, or use a certificate identity? Chosen object type and reason: ____________________
+
+Verified course plan date: 2026-10-21

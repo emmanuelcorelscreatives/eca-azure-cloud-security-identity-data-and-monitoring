@@ -1,0 +1,18 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 15: Use Security Defaults as a Baseline
+Resource: Security defaults inspection record
+Purpose: Record the observed tenant setting and a tenant-wide fit decision without changing the configuration.
+
+Authorized tenant name or approved identifier: ______
+Inspection date and time, including time zone: ______
+Observer or supplied-evidence owner: ______
+Evidence location: ______
+Value observed under Enable security defaults (Yes or No): ______
+Dedicated test tenant or shared tenant? ______
+Who approves tenant-wide identity changes? ______
+Known users or applications needing different sign-in treatment: ______
+Open questions for the tenant owner: ______
+Fit decision and reason: ______
+Was the setting left unchanged? ______
+Keep only an approved, sanitized view of the setting; replace unknown answers with open questions rather than assumptions.
+
+Verified course plan date: 2026-10-21

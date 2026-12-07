@@ -1,0 +1,18 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 49: Distinguish Recommendations from Alerts
+Resource: Signal classification worksheet
+Purpose: Record what a recommendation, Defender security alert, or custom monitoring condition supports before choosing a verification step.
+
+For each signal, record:
+1. Signal type: posture recommendation / Defender security alert / custom monitoring condition.
+2. Affected resource or scope: ______
+3. Exact condition or reported activity: ______
+4. What the signal establishes: ______
+5. What remains unconfirmed: ______
+6. First verification step and owner: ______
+
+Practice examples (hypothetical):
+• Assessment says a storage account should prevent anonymous blob access. Type: posture recommendation. First check: account and container settings, then intended access. Do not infer that a blob was read.
+• Defender reports unusual activity involving blob access. Type: security alert. First check: alert details and corroborating identity and resource records. Do not infer compromise or data theft from the alert alone.
+• A lab rule notifies on a role-assignment write in the training resource group. Type: custom monitoring condition. First check: rule scope and condition, matching operation, actor, and approval. Do not infer that the grant was unauthorized.
+
+Verified course plan date: 2026-10-21

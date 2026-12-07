@@ -1,0 +1,35 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 38: Configure Key Vault Authorization
+Resource: Key Vault RBAC change and verification record
+Purpose: Plan an authorized permission-model change and document distinct vault-management and secret-read checks without recording secret values.
+
+Training vault: __________
+Resource group: __________
+Change owner and approved test window: __________
+Permission model observed before change: __________
+Existing access policies and required access to preserve: __________
+Existing inherited or vault-scoped role assignments reviewed: __________
+Identity authorized to update the vault: __________
+Identity authorized to create role assignments: __________
+
+Planned assignment 1 — principal: __________; required job: __________; role: __________; scope: __________; approved by: __________
+Planned assignment 2 — principal: __________; required job: __________; role: __________; scope: __________; approved by: __________
+
+Permission model observed after authorized change: __________
+Expected assignments and scopes visible in Access control (IAM): __________
+
+Test A — approved secret-reading test identity: __________
+Vault and dummy secret identifier, excluding value: __________
+Test time: __________; action: reveal dummy secret value; observed outcome: __________
+
+Test B — separate vault-management identity with no intended secret data role: __________
+Inherited assignments checked: __________
+Test time: __________; action: reveal dummy secret value; observed outcome: __________
+
+If an outcome is unexpected, record the signed-in identity, permission model, assignment scope, time allowed for propagation, and retest outcome: __________
+Never paste a secret value into this record.
+
+Role reminder: Key Vault Contributor manages the vault resource but cannot read secret values or assign Azure roles. Key Vault Secrets User reads secret contents. Key Vault Reader reads metadata without secret values. Key Vault Administrator manages vault data-plane objects, not the vault resource or Azure role assignments.
+
+Microsoft documentation: https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide
+
+Verified course plan date: 2026-10-21

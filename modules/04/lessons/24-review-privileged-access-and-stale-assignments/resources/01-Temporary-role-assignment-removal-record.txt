@@ -1,0 +1,36 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 24: Review Privileged Access and Stale Assignments
+Resource: Temporary role-assignment removal record
+Purpose: Document the decision, the exact grant removed, and the observed verification results.
+
+Review time (UTC):
+Resource group:
+Assigned identity — exact name or object ID:
+Role:
+Assignment scope:
+Direct assignment or group assignment:
+Original task and prior access-test reference:
+Decision owner and approval reference:
+Reason access is no longer needed:
+Known other access paths or unknowns:
+Before evidence location:
+
+Removal authorized? Yes / No / Pending
+Changed by:
+Removal time (UTC):
+Scope where removal was performed:
+Portal removal request outcome:
+Refreshed-list check time (UTC):
+Refreshed-list observation for this exact assignment:
+After evidence location:
+
+Dedicated test identity:
+Earlier allowed operation used for comparison:
+Fresh-session test time (UTC):
+Observed access-test result:
+Propagation or session factors considered:
+Other access paths found:
+Follow-up owner and action:
+
+Interpretation: Record removal of the specific role assignment separately from any observed operation result. A remaining assignment or successful operation needs investigation; a denied operation establishes only the tested identity, operation, session, and time.
+
+Verified course plan date: 2026-10-21

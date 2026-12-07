@@ -1,0 +1,24 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 2: Meet the Small Cloud Environment
+Resource: Small Azure lab architecture map
+Purpose: Help you redraw and trace the proposed components without treating planned connections as verified access.
+
+Components to draw:
+- People: lab operator; permitted test user; unrelated test user.
+- Administrative interface: Azure portal.
+- Workload: temporary Linux VM with a managed identity.
+- Data: Blob storage containing a dummy blob.
+- Secret store: RBAC-based Key Vault containing a dummy secret. Do not record a secret value on this map.
+- Monitoring destination: Log Analytics workspace.
+
+Solid intended paths:
+1. Lab operator → Azure portal → lab resources: administration.
+2. Permitted test user → Blob storage: dummy blob read.
+3. Temporary Linux VM, using its managed identity → Blob storage: dummy blob read.
+4. Temporary Linux VM, using its managed identity → Key Vault: dummy secret retrieval.
+
+Dashed conditional paths:
+- Selected resource logs → Log Analytics workspace, if routed.
+
+Trace a path by naming its actor, destination, and purpose. An arrow describes the proposed design; it does not by itself establish that access succeeds or that an event is collected.
+
+Verified course plan date: 2026-10-21

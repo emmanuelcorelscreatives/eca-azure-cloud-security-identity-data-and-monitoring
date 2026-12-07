@@ -1,0 +1,28 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 39: Use a Managed Identity
+Resource: Managed identity token check
+Purpose: Run a token-acquisition check on the authorized Linux VM without printing the token.
+
+Prerequisites: The system-assigned identity shows On; the Linux VM is running; Azure VM agent and Python 3 are available. In the VM's Azure portal Run command > RunShellScript editor, run:
+
+python3 - <<'PY'
+import json
+import urllib.parse
+import urllib.request
+
+base = 'http://169.254.169.254/metadata/identity/oauth2/token'
+query = urllib.parse.urlencode({
+    'api-version': '2018-02-01',
+    'resource': 'https://vault.azure.net'
+})
+request = urllib.request.Request(
+    f'{base}?{query}', headers={'Metadata': 'true'}
+)
+with urllib.request.urlopen(request, timeout=10) as response:
+    token = json.load(response)
+print('token_received:', bool(token.get('access_token')))
+print('resource:', token.get('resource'))
+PY
+
+Record separately: VM name; resource group; subscription; observed identity Status; copied Object (principal) ID; copied Tenant ID; test time; observed token_received value or exact error; observed resource value if returned. Do not record or display the access token. A successful token request does not test secret access.
+
+Verified course plan date: 2026-10-21

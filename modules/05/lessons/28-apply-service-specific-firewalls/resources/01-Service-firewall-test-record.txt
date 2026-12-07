@@ -1,0 +1,18 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 28: Apply Service-Specific Firewalls
+Resource: Service firewall test record
+Purpose: Keep source, firewall settings, authorization, and observed results distinct.
+
+Resource and region: ______
+Workload virtual machine and subnet: ______
+Outside workstation's actual network path: ______
+Subnet service endpoints saved: Microsoft.Storage [ ] Microsoft.KeyVault [ ]
+Storage public network access setting and permitted subnet: ______
+Key Vault public access setting and permitted subnet: ______
+Storage test identity and existing blob-read permission: ______
+Storage, workload subnet — time, command, observed response: ______
+Storage, outside workstation — time, command, observed response: ______
+Key Vault, workload subnet — time, response status and relevant response detail: ______
+Key Vault, outside workstation — time, response status and relevant response detail: ______
+If a result differs from the expected path, check the saved rule and actual source first; assess authorization separately. Do not record tokens, secret values, or blob contents.
+
+Verified course plan date: 2026-10-21

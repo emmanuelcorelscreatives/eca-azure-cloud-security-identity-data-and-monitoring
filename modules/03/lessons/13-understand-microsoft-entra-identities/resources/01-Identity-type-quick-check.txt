@@ -1,0 +1,17 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 13: Understand Microsoft Entra Identities
+Resource: Identity type quick check
+Purpose: Practice recognizing the four identity types without changing the lab.
+
+For each case, write the identity type and who or what authenticates.
+1. A permitted tester opens the Azure portal and signs in.
+2. Several reviewers are collected under one membership object.
+3. A background application authenticates as itself using a certificate.
+4. An eligible Azure workload requests a token using an identity managed by Azure.
+
+Answer key:
+1. User — the tester authenticates as a person.
+2. Group — the group does not authenticate; its individual members authenticate as themselves.
+3. Service principal — the application authenticates as a workload using its supported credential.
+4. Managed identity — the Azure workload uses an Azure-managed identity, which is a type of service principal.
+
+Verified course plan date: 2026-10-21

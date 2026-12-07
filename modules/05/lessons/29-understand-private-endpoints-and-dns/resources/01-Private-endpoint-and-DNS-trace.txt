@@ -1,0 +1,24 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 29: Understand Private Endpoints and DNS
+Resource: Private endpoint and DNS trace
+Purpose: Record the name, address, DNS linkage, public-access setting, and optional cost inputs for a storage private endpoint.
+
+Storage account name: ______
+Blob service name (<account>.blob.core.windows.net): ______
+Client and virtual network used for the lookup: ______
+Private endpoint resource and target subresource: ______
+Endpoint subnet and private IP address, if present: ______
+Private DNS zone: privatelink.blob.core.windows.net
+Matching record name and address, if present: ______
+Link to the client's virtual network present? ______
+Client DNS method (Azure-provided or custom): ______
+Command, run on the intended client after replacing the account name:
+ACCOUNT="replace-with-your-storage-account"
+nslookup "$ACCOUNT.blob.core.windows.net"
+Address actually returned: ______
+Does it match the endpoint's private IP address? ______
+Storage account Public network access setting: ______
+Any configured public network exceptions: ______
+Optional regional estimate inputs: private endpoint, data processing, private DNS zone and queries, and required client network. ______
+Conclusion: Which address did this client resolve, and what public-access setting remains? ______
+
+Verified course plan date: 2026-10-21

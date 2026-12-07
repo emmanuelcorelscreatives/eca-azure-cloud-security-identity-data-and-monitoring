@@ -1,0 +1,23 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 30: Test Connectivity Without Opening Everything
+Resource: Linux path-check commands
+Purpose: Provide the exact commands used on each authorized Linux test client.
+
+Run these commands separately on the permitted client and the outside client. Use the same existing dummy blob and the same permitted test user on both. Azure CLI must already be available, and the user must already be signed in for the authenticated read.
+
+read -rp 'Storage account name: ' account
+read -rp 'Container name: ' container
+read -rp 'Dummy blob name: ' blob
+host="${account}.blob.core.windows.net"
+az account show --query user.name -o tsv
+getent ahostsv4 "$host"
+
+Only if the DNS lookup returned an address:
+ip="$(getent ahostsv4 "$host" | awk 'NR==1 {print $1}')"
+ip route get "$ip"
+curl -sS -o /dev/null -w 'HTTP %{http_code}\n' "https://$host/"
+out="$(mktemp -d)/$blob"
+az storage blob download --account-name "$account" --container-name "$container" --name "$blob" --file "$out" --auth-mode login
+
+Keep each client’s genuine output with its source and test time. Do not paste tokens, secrets, or sensitive blob contents into the record.
+
+Verified course plan date: 2026-10-21

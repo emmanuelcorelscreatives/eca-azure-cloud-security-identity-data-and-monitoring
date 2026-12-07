@@ -1,0 +1,36 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 58: Correlate Identity and Resource Activity
+Resource: Identity and resource activity correlation worksheet
+Purpose: Record observed events separately from proposed links, and preserve the field-level basis for each link.
+
+Use the same exercise interval, expressed in UTC, for each source. Copy actual values from preserved exports or query results; leave unavailable fields empty.
+
+EVENTS — one row per relevant source record
+UTC time | Source and export/query reference | Actor field | Actor value | Action | Recorded result | Resource or blob path | Source-specific record/request identifier | Other relevant fields
+________ | AzureActivity / ________ | Caller | ________ | role-assignment write | ________ | ResourceId: ________ | CorrelationId: ________ | Assignment recipient: ________; role: ________; scope: ________; source of those assignment details: ________
+________ | SigninLogs / ________ | UserId | ________ | sign-in | ResultType: ________ | AppDisplayName: ________ | CorrelationId: ________ | UserPrincipalName: ________
+________ | StorageBlobLogs / ________ | RequesterObjectId | ________ | GetBlob | StatusCode: ________ | AccountName and blob path: ________ | RequestIdHeader: ________ | AuthenticationType: ________
+
+PROPOSED LINKS — one row per comparison, not per story
+Event references compared | Fields compared and observed values | Time relationship in UTC | What the match supports | What it does not establish | Confidence or hypothesis | Further evidence needed
+________ | ________ | ________ | ________ | ________ | ________ | ________
+
+Check each proposed link: Does the sign-in UserId actually equal the blob RequesterObjectId? Was the blob request authenticated in a way that exposes that identity? Is the assignment recipient verified independently of the management-operation caller? Does the verified role scope cover the resource? Do recorded operation and response results support the wording used? Are distinct correlation and request IDs being kept distinct? If the only connection is timing or a displayed name, label it as a lead or hypothesis rather than a confirmed identity match.
+
+Queries for the Azure portal Logs editor; select the actual exercise time range before running them:
+
+AzureActivity
+| where OperationNameValue =~ "Microsoft.Authorization/roleAssignments/write"
+| project TimeGenerated, Caller, OperationNameValue, ActivityStatusValue, ResourceId, CorrelationId
+| order by TimeGenerated asc
+
+SigninLogs
+| project TimeGenerated, UserId, UserPrincipalName, ResultType, AppDisplayName, CorrelationId
+| order by TimeGenerated asc
+
+StorageBlobLogs
+| where OperationName == "GetBlob"
+| extend BlobPath = tostring(parse_url(Uri).Path)
+| project TimeGenerated, AccountName, OperationName, StatusCode, AuthenticationType, RequesterObjectId, BlobPath, RequestIdHeader
+| order by TimeGenerated asc
+
+Verified course plan date: 2026-10-21

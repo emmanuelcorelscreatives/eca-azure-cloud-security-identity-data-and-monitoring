@@ -1,0 +1,59 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 48: Milestone 3: Prove Visibility
+Resource: visibility-evidence.txt
+Purpose: Record diagnostic routes, source-referenced findings, a short timeline, and visibility gaps without assuming that a missing row proves missing activity.
+
+Milestone 3 — visibility evidence
+
+Lab subscription:
+Training workspace:
+Inspection time and time zone:
+
+SUBSCRIPTION ACTIVITY ROUTE
+Subscription Activity log reference:
+Export Activity Logs diagnostic-setting reference:
+Enabled categories:
+Destination workspace:
+Observed setting state and inspection time:
+
+BLOB DATA-ACCESS ROUTE
+Storage account and blob-service resource:
+Diagnostic-setting reference:
+StorageRead enabled? Record observed value:
+Destination workspace:
+Observed setting state and inspection time:
+
+KNOWN CONFIGURATION ACTION
+Action and resource:
+Approximate action time and time zone:
+Portal Activity log event reference, if found:
+Workspace query text or saved-query reference:
+Query run time and time window:
+Matching AzureActivity row time, operation, status, resource ID, caller, correlation ID, if found:
+Finding: matching row / no matching row yet / not checked:
+
+KNOWN DUMMY READ
+Storage account, container, dummy blob:
+Identity and authentication method used:
+Approximate read time and time zone:
+Workspace query text or saved-query reference:
+Query run time and time window:
+Matching StorageBlobLogs row time, status code, authentication type, URI, requester object ID, request ID, if populated:
+Finding: matching row / no matching row yet / not checked:
+
+SHORT TIMELINE — order observed actions and matching records by time
+1. Time; action or record; source reference; observed result:
+2. Time; action or record; source reference; observed result:
+3. Time; action or record; source reference; observed result:
+4. Time; action or record; source reference; observed result:
+
+VISIBILITY GAPS AND CHECKS
+Route not enabled, if observed:
+Route enabled but no matching row at the time checked, if observed:
+Blank field in a matching row, if observed:
+Time window, scope, workspace, and filter checks performed:
+Later recheck time and outcome, if applicable:
+Supplied sample used? If yes, identify it explicitly and keep it separate from live workspace observations:
+What the lab can observe:
+What remains unverified:
+
+Verified course plan date: 2026-10-21

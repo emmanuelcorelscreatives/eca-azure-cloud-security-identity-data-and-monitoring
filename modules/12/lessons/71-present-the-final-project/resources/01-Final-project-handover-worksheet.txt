@@ -1,0 +1,60 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 71: Present the Final Project
+Resource: Final project handover worksheet
+Purpose: A fillable structure for the three handover parts and their supporting evidence. Remove incomplete example fields before delivery.
+
+# README.md
+Lab boundary: [tenant, subscription, resource group, region, and exercise scope]
+Verified controls: [short conclusions with links to review rows]
+Open items and decision owners: [item, decision needed, owner]
+
+Handover files:
+- [Inventory and architecture](inventory.md)
+- [Security review](security-review.md)
+- [Evidence index](evidence-index.md)
+- [Alert-delivery record](alert-delivery.md)
+- [Incident-response report](incident-report.md)
+
+# inventory.md
+Tenant: [ ]
+Subscription: [ ]
+Resource group: [ ]
+Region: [ ]
+Owner: [ ]
+Assets and identities: [name, purpose, owner, deployed or planned]
+Architecture sketch: [administrative path; workload identity; blob and secret request paths; selected event routes]
+Boundary notes: [components and paths not included]
+
+# security-review.md
+| Control | Expected state | Observed state | Inspection or test | Evidence ID | Result | Follow-up and owner |
+|---|---|---|---|---|---|---|
+| [control] | [expected] | [observed] | [method and time] | [ID] | [verified / needs action / unverified] | [action and owner] |
+
+# evidence-index.md
+| Evidence ID | Relative file in evidence folder | Source | Capture time and time zone | Supported claim or event | Redaction |
+|---|---|---|---|---|---|
+| [ID] | [file] | [interface or export] | [time] | [specific claim] | [what was removed without hiding the result] |
+
+# alert-delivery.md
+Alert scope: [ ]
+Condition: [ ]
+Owner: [ ]
+Action group and intended destination: [ ]
+| Separate test | Observed outcome | Time and time zone | Evidence ID |
+|---|---|---|---|
+| Condition evaluation | [ ] | [ ] | [ ] |
+| Notification delivery | [ ] | [ ] | [ ] |
+
+# incident-report.md
+Scope: [authorized exercise, identities, resources, time window]
+| Time and time zone | Actor | Operation | Result | Evidence ID | Link confidence or uncertainty |
+|---|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+Analysis: [demonstrated access, attempted actions, affected assets, confidence and reasons]
+Containment: [change, approver, time, expected effect, follow-up test and evidence]
+Recovery: [restored state, functionality check, monitoring check and evidence]
+Remaining uncertainty: [ ]
+Targeted improvement: [action, owner, decision or due date]
+
+Delivery check: Follow every link and evidence ID; compare summary claims with detailed results; remove empty template rows; review attachments for credentials, secret contents, tokens, signatures, and unrelated personal details; confirm redactions preserve the context needed to interpret each result.
+
+Verified course plan date: 2026-10-21

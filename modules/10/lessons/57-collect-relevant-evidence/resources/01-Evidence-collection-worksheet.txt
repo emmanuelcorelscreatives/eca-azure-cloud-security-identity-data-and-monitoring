@@ -1,0 +1,31 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 57: Collect Relevant Evidence
+Resource: Evidence collection worksheet
+Purpose: Record provenance and safe handling for each relevant export or configuration observation.
+
+Collection name: ______
+Authorized activity or signal reference: ______
+Collector: ______
+Lab tenant and subscription identifiers: ______
+Selected event window: ______ to ______
+Event-window timezone: UTC / other: ______
+Reason for this window: ______
+Temporary working directory: ______
+Final restricted destination: ______
+People or roles authorized to access the destination: ______
+
+Repeat for each item:
+Filename or observation reference: ______
+Source and resource scope: ______
+Event-time range and timezone, if applicable: ______
+Capture time and timezone: ______
+Exact command and arguments, saved query filename, or browser page and filters: ______
+Export status: succeeded / empty result / failed / not collected
+Original file retained without editing? ______
+Sensitive-field review and any separately created sharing copy: ______
+SHA-256 hash, if this is a saved file: ______
+Final restricted location: ______
+Notes limited to collection conditions or errors: ______
+
+Before handover: Confirm that every listed file exists; each event export has its query or filters; capture times are distinct from event times; configuration observations are identified as point-in-time; hashes match the retained files; access is restricted; and no password, token, secret value, or shared access signature URL is included.
+
+Verified course plan date: 2026-10-21

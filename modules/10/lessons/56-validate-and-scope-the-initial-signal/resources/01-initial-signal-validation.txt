@@ -1,0 +1,36 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 56: Validate and Scope the Initial Signal
+Resource: initial-signal-validation.txt
+Purpose: Record the first-pass match between an initial signal, an Activity Log event, and the authorized exercise plan without assuming an outcome.
+
+Initial signal reference:
+Signal type and reported operation:
+Signal resource or scope:
+Signal reported time and time zone:
+Signal event or correlation identifier, if supplied:
+
+Activity Log check
+Subscription checked:
+Time range checked and time zone:
+Resource group filter:
+Operation checked:
+Matching event found? Yes / No / Unknown
+Event time and time zone, if found:
+Event resource ID and scope, if found:
+Initiating caller identifier, if found:
+Event operation and status, if found:
+Correlation ID, if available:
+
+Authorized-exercise context
+Approved controller identity:
+Approved operation:
+Approved scope:
+Approved time window and time zone:
+Does the observed action match the approved identity, operation, scope, and window? Record each answer as Yes / No / Unknown:
+
+First-pass statement
+Observed facts:
+Interpretation and its basis:
+Unanswered questions:
+Severity: Provisional; do not infer a dummy read or impact from a role-assignment event alone.
+
+Verified course plan date: 2026-10-21

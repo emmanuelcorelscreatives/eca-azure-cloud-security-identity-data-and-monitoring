@@ -1,0 +1,87 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 14: Register and Verify MFA
+Resource: MFA Registration and Sign-In Evidence Worksheet
+Purpose: Guide an authorized test-user enrollment and preserve the observed authentication experience without recording enrollment secrets.
+
+MFA REGISTRATION AND SIGN-IN EVIDENCE WORKSHEET
+
+Rules
+- Use only an authorized test account.
+- Do not use an everyday administrator or recovery account.
+- Never record a password, QR code, Authenticator activation secret, recovery code, or full phone number.
+- Enter outcomes only after observing them.
+- Use UTC timestamps so the browser test can be matched to sign-in activity.
+- Redact personal data before sharing evidence.
+
+1. TEST AUTHORIZATION
+Exercise owner:
+Authorization owner:
+Authorized test-user alias:
+Exact user identifier stored in restricted record? Yes / No
+Test date:
+Start time (UTC):
+Verification application or resource:
+
+2. PRE-REGISTRATION OBSERVATION
+Security information URL: https://mysignins.microsoft.com/security-info
+Account identifier checked before registration? Yes / No
+Methods offered to this user:
+Method selected:
+Was Microsoft Authenticator already registered? Yes / No
+Existing methods changed or removed? Yes / No
+Notes:
+
+3. REGISTRATION OBSERVATION
+Registration start time (UTC):
+Registration completion time (UTC):
+Registered method name exactly as displayed:
+Device description exactly as displayed, with personal details redacted:
+Registration confirmation observed:
+Evidence reference:
+
+Do not attach the QR code or any activation secret.
+
+4. INTERACTIVE SIGN-IN TEST
+Target URL: https://myapps.microsoft.com
+Browser and mode:
+Sign-in start time (UTC):
+Observed prompt sequence:
+1.
+2.
+3.
+4.
+
+Was a second-factor prompt observed? Yes / No
+Prompt type exactly as observed:
+Did the phone show the expected account? Yes / No / Not shown
+Did the phone show expected sign-in context? Yes / No / Not shown
+Was the request approved? Yes / No / Not applicable
+Did the intended target page open? Yes / No
+Interactive result exactly as observed:
+End time (UTC):
+Evidence reference:
+
+5. SIGN-IN ACTIVITY CHECK
+Administrative log URL: https://entra.microsoft.com
+User-visible fallback URL: https://mysignins.microsoft.com/
+Evidence source used: Entra sign-in logs / My Sign-Ins Recent activity
+Matching user:
+Matching timestamp (UTC):
+Application:
+Status exactly as displayed:
+Authentication requirement exactly as displayed:
+Authentication method exactly as displayed:
+Authentication result detail exactly as displayed:
+Request ID, if available:
+Correlation ID, if available:
+Evidence reference:
+
+6. CONCLUSION
+Registration observation:
+Interactive sign-in observation:
+Log observation:
+Does the evidence show an interactive MFA challenge in this transaction? Yes / No / Unclear
+Reason for that conclusion:
+
+Keep the conclusion narrow. Registration proves that a method was enrolled. The observed prompt sequence and matching activity record describe this test transaction; they do not establish how every future sign-in will behave.
+
+Verified course plan date: 2026-10-21

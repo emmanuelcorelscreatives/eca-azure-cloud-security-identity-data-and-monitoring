@@ -1,0 +1,27 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 47: Build an Event Timeline
+Resource: Event timeline worksheet
+Purpose: Record normalized events and document the strength of each proposed relationship without overstating uncertain links.
+
+Event time (UTC),Ingested at,Ingestion delay,Source,Actor,Operation,Result,Resource,Correlation ID,Event ID,Link status,Reason
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+
+Link status guidance:
+Confirmed — A matching identifier intended to track the same operation or request is present, and the operation, resource, actor context, and time are compatible.
+Contextual — The records share relevant context, such as a mapped identity, resource, or plausible sequence, but no shared identifier proves the relationship.
+Unlinked — The available evidence does not support a relationship.
+
+Review checks:
+1. All recorded timestamps use UTC.
+2. Event time and ingestion time remain separate.
+3. Every row retains its original source.
+4. Actor values remain in the form recorded by the source.
+5. Result values preserve the source wording or code.
+6. Correlation identifiers and event identifiers remain in separate columns.
+7. Timing alone is never labeled as a confirmed link.
+8. Blank fields remain blank rather than being estimated.
+9. Conflicting observations remain visible and are described in the Reason column.
+10. Every proposed link includes a short evidence-based reason.
+
+Verified course plan date: 2026-10-21

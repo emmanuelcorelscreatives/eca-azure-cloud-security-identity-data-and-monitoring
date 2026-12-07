@@ -1,0 +1,112 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 36: Milestone 1: Verify Protected Storage
+Resource: Storage milestone evidence worksheet
+Purpose: Record separate blob-access and recovery observations without treating expected outcomes as results.
+
+Use only a newly created, non-sensitive dummy object. This command sequence demonstrates blob soft delete with blob versioning off. Run the access tests before deletion. Keep the operator, reader, and unrelated identity in separate Azure CLI configuration directories. Sign in as the named identity for each test and check the signed-in account before proceeding. Substitute your real lab account, container, tenant, and new dummy blob name when prompted. If the blob name already exists, choose another; never delete an existing object for this exercise.
+
+COMMON RECORD
+Date and time zone:
+Training storage account:
+Container:
+Region:
+Exact new blob name:
+Soft delete enabled and retention period observed:
+Blob versioning off for this demonstrated recovery route: yes / no
+Intended client path and any applicable network restriction:
+Operator identity, sanitized if shared:
+Reader identity, sanitized if shared:
+Unrelated test identity, sanitized if shared:
+
+OPERATOR SESSION — PowerShell
+$env:AZURE_CONFIG_DIR = Join-Path $HOME '.azure\milestone36-operator'
+$tenant = Read-Host 'Tenant ID'
+az login --tenant $tenant --allow-no-subscriptions
+az account show --query '{user:user.name,tenant:tenantId}' -o json
+$account = Read-Host 'Storage account name'
+$container = Read-Host 'Container name'
+$blob = Read-Host 'New dummy blob name'
+az storage blob exists --auth-mode login --account-name $account --container-name $container --name $blob --query exists -o tsv
+Proceed only if the check succeeds and reports that this name does not exist.
+$source = Join-Path $PWD 'milestone36-source.txt'
+Set-Content -Path $source -Value 'Training object for storage milestone 36. No secrets.'
+Get-FileHash -Algorithm SHA256 $source
+az storage blob upload --auth-mode login --account-name $account --container-name $container --name $blob --file $source --overwrite false
+Original SHA-256:
+Upload time and observed response:
+
+READER SESSION — separate PowerShell session
+$env:AZURE_CONFIG_DIR = Join-Path $HOME '.azure\milestone36-reader'
+$tenant = Read-Host 'Tenant ID'
+az login --tenant $tenant --allow-no-subscriptions
+az account show --query '{user:user.name,tenant:tenantId}' -o json
+$account = Read-Host 'Storage account name'
+$container = Read-Host 'Container name'
+$blob = Read-Host 'Exact dummy blob name'
+az storage blob download --auth-mode login --account-name $account --container-name $container --name $blob --file '.\milestone36-reader-copy.txt'
+Test-Path '.\milestone36-reader-copy.txt'
+Get-FileHash -Algorithm SHA256 '.\milestone36-reader-copy.txt'
+Signed-in identity and tenant checked:
+Read time:
+Observed command response:
+Local file created: yes / no
+Downloaded SHA-256:
+Matches original SHA-256: yes / no / not tested
+Positive read: passed / failed / inconclusive
+Evidence file or screenshot reference:
+
+UNRELATED-IDENTITY SESSION — separate PowerShell session
+$env:AZURE_CONFIG_DIR = Join-Path $HOME '.azure\milestone36-unrelated'
+$tenant = Read-Host 'Tenant ID'
+az login --tenant $tenant --allow-no-subscriptions
+az account show --query '{user:user.name,tenant:tenantId}' -o json
+$account = Read-Host 'Storage account name'
+$container = Read-Host 'Container name'
+$blob = Read-Host 'Exact dummy blob name'
+Test-Path '.\milestone36-denied-copy.txt'
+az storage blob download --auth-mode login --account-name $account --container-name $container --name $blob --file '.\milestone36-denied-copy.txt'
+Test-Path '.\milestone36-denied-copy.txt'
+Signed-in identity and tenant checked:
+Read time:
+File absent before and after: yes / no
+Observed error text or code, sanitized:
+Cause supported by response: authorization / network / login / missing object / other / uncertain
+Negative authorization test: passed / failed / inconclusive
+Evidence file or screenshot reference:
+
+DELETE AND RESTORE — return to the original operator session; verify identity and exact target first
+az account show --query '{user:user.name,tenant:tenantId}' -o json
+$account
+$container
+$blob
+az storage blob delete --auth-mode login --account-name $account --container-name $container --name $blob
+az storage blob exists --auth-mode login --account-name $account --container-name $container --name $blob --query exists -o tsv
+az storage blob list --auth-mode login --account-name $account --container-name $container --include d --query "[?name=='$blob'].{name:name,deleted:deleted}" -o json
+az storage blob undelete --auth-mode login --account-name $account --container-name $container --name $blob
+az storage blob exists --auth-mode login --account-name $account --container-name $container --name $blob --query exists -o tsv
+az storage blob download --auth-mode login --account-name $account --container-name $container --name $blob --file '.\milestone36-restored.txt'
+Test-Path '.\milestone36-restored.txt'
+Get-FileHash -Algorithm SHA256 $source
+Get-FileHash -Algorithm SHA256 '.\milestone36-restored.txt'
+((Get-FileHash -Algorithm SHA256 $source).Hash -eq (Get-FileHash -Algorithm SHA256 '.\milestone36-restored.txt').Hash)
+Deletion time and response:
+Active-object observation after deletion:
+Deleted-object listing observation:
+Undelete time and response:
+Active-object observation after restoration:
+Restored download result:
+Original SHA-256:
+Restored SHA-256:
+Hash comparison: true / false / not tested
+Recovery: passed / failed / inconclusive
+Evidence file or screenshot references:
+
+MILESTONE DECISION
+Authorized read supported by evidence: yes / no / inconclusive
+Unauthorized read denied by authorization: yes / no / inconclusive
+Same dummy blob restored with matching bytes: yes / no / inconclusive
+Any unresolved error and its likely cause:
+Evidence location and person responsible for retaining it:
+
+Share sanitized evidence only. Remove tokens, secret values, unnecessary local paths, and unneeded account identifiers. Do not replace an inconclusive observation with an expected result.
+
+Verified course plan date: 2026-10-21

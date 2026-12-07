@@ -1,0 +1,4 @@
+[
+  {"evidence":"E1","time_utc":"2026-04-18T14:02:00Z","caller":"controller-01","operation":"roleAssignments/write","status":"Succeeded","assignment":"sample-A01","correlation":"sample-C01"},
+  {"evidence":"E4","time_utc":"2026-04-18T14:09:00Z","caller":"controller-01","operation":"roleAssignments/delete","status":"Succeeded","assignment":"sample-A01","correlation":"sample-C02"}
+]

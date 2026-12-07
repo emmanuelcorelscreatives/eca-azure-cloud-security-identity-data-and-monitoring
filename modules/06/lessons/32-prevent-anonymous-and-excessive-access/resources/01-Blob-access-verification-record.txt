@@ -1,0 +1,21 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 32: Prevent Anonymous and Excessive Access
+Resource: Blob access verification record
+Purpose: Capture the settings, effective role scope, and paired access tests for one dummy blob.
+
+Storage account: ______
+Container: ______
+Dummy blob name: ______
+Check date and time: ______
+Test identity: ______
+Account Allow Blob anonymous access, observed before/after: ______ / ______
+Container access level, observed before/after: ______ / ______
+Blob data role, principal, assignment scope, and whether inherited: ______
+Other broad or key-list-capable access requiring owner review: ______
+Signed-in download from test workstation: success / failure; observed detail: ______
+Plain-URL curl request from the same workstation: HTTP status and observed detail: ______
+Confirm the curl URL had no signature query string and the request had no Authorization header: ______
+Conclusion supported by both tests: ______
+Unresolved network, identity, or object-name question: ______
+Do not record account keys, signatures, or real sensitive blob contents.
+
+Verified course plan date: 2026-10-21

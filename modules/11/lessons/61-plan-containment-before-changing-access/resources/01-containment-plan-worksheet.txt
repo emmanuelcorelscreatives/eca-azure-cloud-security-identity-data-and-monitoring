@@ -1,0 +1,64 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 61: Plan Containment Before Changing Access
+Resource: containment-plan-worksheet.txt
+Purpose: Fill in an approved, narrowly scoped containment plan before changing lab access.
+
+CONTAINMENT PLAN — fill from the initial brief and authorized read-only observations
+
+Status: Proposed / Approved / Executed (select only the state reached)
+Initial brief reference:
+Documented access path and supporting evidence references:
+Affected principal display name:
+Affected principal object ID:
+Role or permission:
+Assignment ID, if available:
+Assignment scope:
+Direct, inherited, or group-based access:
+Resource and subscription identifiers:
+Unresolved target or dependency questions:
+
+Proposed narrow action:
+Why this action addresses the documented path:
+Other possible access routes requiring separate assessment:
+
+Evidence to preserve before change:
+Original evidence location, separate from targeted access:
+Observation time in UTC and source for each capture:
+Information excluded from this plan, including credentials and data contents:
+
+Incident lead and approval record:
+Authorized change executor:
+Workload owner and dependency assessment:
+Approved responder and confirmation that responder access remains available:
+Expected effect on the affected identity:
+Possible effect on legitimate workload access:
+Who receives a disruption report and how:
+
+Pre-change checkpoint — record confirmation or stop:
+[ ] Evidence preserved
+[ ] Principal, assignment source, role, and scope matched to brief
+[ ] Group members or inherited-scope impact assessed, if applicable
+[ ] Approved responder path confirmed
+[ ] Workload owner consulted
+[ ] Incident lead approved exact action and scope
+
+Planned post-change observations — leave outcomes blank until execution:
+Affected identity's documented access path:
+Approved workload access path:
+Observation time, evidence reference, and person recording each outcome:
+
+Rollback decision owner:
+Condition that would justify considering rollback:
+Original principal, role, and scope needed to request restoration:
+Safer service-restoration option if the identity remains suspect:
+Approval and record required for any restoration:
+Service-validation plan after an approved restoration:
+
+EXERCISE EXAMPLE — proposal only; no portal finding, approval, change, or test result implied
+Documented scenario for planning: A test identity received Storage Blob Data Reader on a dedicated lab storage account and read a dummy blob.
+Candidate action: If a read-only check confirms a direct assignment to that test identity at that storage account, request approval to remove that specific assignment.
+Stop condition: If access is inherited, group-based, or the principal cannot be matched by object ID, resolve the source and impact before requesting a change.
+Expected effect: The identified assignment would no longer provide blob-read access to that identity. Other access routes require separate assessment.
+Possible disruption: A legitimate process using the same assignment could lose access; the workload owner assesses this before approval.
+Rollback: The incident lead decides whether restoration is appropriate. An authorized administrator restores only an approved intended permission, with a new change record and service validation. Do not automatically restore access to an identity that remains suspect.
+
+Verified course plan date: 2026-10-21

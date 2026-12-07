@@ -1,0 +1,34 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 72: Close the Lab and Plan Continued Practice
+Resource: Lab closeout record
+Purpose: Track preserved evidence, authorized teardown, remaining access, retention, and cost follow-up without assuming that a requested deletion has finished.
+
+LAB CLOSEOUT RECORD
+Training subscription: ______
+Training resource group: ______
+Closeout owner: ______    Review date: ______
+Approved evidence location outside the teardown scope: ______
+
+EVIDENCE TO PRESERVE
+For each item, record: item and source | event time range | export date | approved storage location | sanitization performed | access owner | retention decision. Include the final handover, relevant event exports, saved queries, configuration observations, and authorized test outcomes. Do not place secret values, tokens, or connection strings in a practice copy. Keep any restricted original in its approved location.
+
+RESOURCE AND ACCESS REGISTER
+One row per resource, assignment, identity, or dependency:
+Item: ______ | Type: ______ | Subscription/resource group or directory scope: ______ | Owner: ______
+Shared or training-only: ______ | Dependency: ______ | Intended action and approval: ______
+Observed state before action: ______ | Action date: ______ | Observed state after action: ______
+Remaining access: ______ | Evidence reference: ______ | Retention or recovery state: ______
+Disposition: deleted and checked / retained with owner / pending authorized change / blocked by dependency
+Follow-up owner and date, if needed: ______
+
+CHECK THESE CATEGORIES AGAINST THE ACTUAL INVENTORY
+Temporary role assignments at resource, resource-group, and wider scopes; test users, groups, and workload identities; virtual machine, disks, network interfaces, public IP addresses, private endpoints, and DNS dependencies; storage account, containers, retained versions, and recovery settings; Key Vault objects and vault recovery state; alert rules, action groups, diagnostic settings, Log Analytics workspace, and retained logs. Mark items not used in this lab as not applicable. Check for lab resources outside the training group and for components shared with other workloads.
+
+COST FOLLOW-UP
+Cost-report scope and period: ______ | Date checked: ______ | Retained billable resources and owners: ______
+Budget alert owner: ______ | Later cost-check date and owner: ______ | Later observed charges or open questions: ______
+A deletion request, an empty live resource list, and a cost report answer different questions; record each observation separately.
+
+INDEPENDENT PRACTICE
+Sanitized evidence set to use: ______ | One skill to revisit: ______ | If a new lab is approved, its owner, evidence location, cost check, and teardown date: ______
+
+Verified course plan date: 2026-10-21

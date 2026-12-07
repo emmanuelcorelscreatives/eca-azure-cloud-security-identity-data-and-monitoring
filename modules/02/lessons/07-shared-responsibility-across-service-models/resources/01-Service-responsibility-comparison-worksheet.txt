@@ -1,0 +1,16 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 7: Shared Responsibility Across Service Models
+Resource: Service responsibility comparison worksheet
+Purpose: A reusable reference for deciding who operates each layer of the lab’s service choices.
+
+Use this comparison for the service itself; identify separately any application or device that connects to it.
+
+Area | Azure Virtual Machines | Azure Blob Storage and Azure Key Vault | Microsoft 365
+Identity and access | You manage accounts and permissions; Microsoft operates the identity service if used. | You manage accounts and permissions; Microsoft operates the identity service if used. | You manage users and access decisions; Microsoft operates the identity service.
+Data | You decide what data is stored and who can access it; Microsoft provides underlying platform protections. | You decide what content is stored and who can access it; Microsoft operates service protections. | You decide what organizational content is stored and who may share or access it; Microsoft operates service protections.
+Applications | You maintain applications installed on the virtual machine. | Microsoft runs the storage and vault services; you maintain any code you write to use them. | Microsoft runs the service application; you manage your tenant settings and permitted use.
+Operating systems | You manage the guest operating system; Microsoft manages the host beneath it. | Microsoft manages the service operating systems. | Microsoft manages the service operating systems.
+Infrastructure | Microsoft operates the facilities, physical network, and physical hosts. | Microsoft operates the facilities, physical network, and physical hosts. | Microsoft operates the facilities, physical network, and physical hosts.
+
+Apply the comparison by naming both the service and the action: Who maintains the lab virtual machine’s guest operating system? You do. Who maintains the operating system running the storage service? Microsoft does. Who decides which identity should read a lab blob or retrieve a dummy vault secret? You do.
+
+Verified course plan date: 2026-10-21

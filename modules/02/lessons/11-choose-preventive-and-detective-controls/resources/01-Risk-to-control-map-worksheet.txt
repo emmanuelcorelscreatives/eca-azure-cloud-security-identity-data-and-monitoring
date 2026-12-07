@@ -1,0 +1,49 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 11: Choose Preventive and Detective Controls
+Resource: Risk-to-control map worksheet
+Purpose: Copy the template for each priority risk, then replace the illustrative entries with risks and owners from your lab.
+
+# Risk-to-control map
+Status: proposed; tests not yet run
+
+For each priority risk, copy this template:
+
+## Risk ID
+Risk: [Specific unwanted outcome and affected asset]
+Preventive restriction: [What should make the outcome harder]
+Validation test — expected allowed / expected denied: [Safe authorized operation and safe rejected operation, where applicable; label expectations until tested]
+Detective signal: [Specific event, change, or collection check; state any collection dependency]
+Response: [First check, scoped corrective action, and retest]
+Owner: [Authorized role or named owner]
+
+## R-01
+Risk: Unintended Azure role assignment gives a test identity excessive access.
+Preventive restriction: Required role at narrowest useful scope; review who can grant roles.
+Validation test — expected allowed / expected denied: Intended operation allowed; privileged operation denied. Not yet tested.
+Detective signal: Azure Activity Log role-assignment change for review of actor and scope. This change does not establish that the assigned identity used its access.
+Response: Check approval; remove an unauthorized grant through the approved process; retest access.
+Owner: Resource-access administrator.
+
+## R-02
+Risk: Dummy blob becomes readable without the intended identity check.
+Preventive restriction: Disallow account-level anonymous blob access; keep container access private.
+Validation test — expected allowed / expected denied: Dedicated identity reads dummy blob; unauthenticated request is denied. Not yet tested.
+Detective signal: Access-configuration change; blob read records if collection is enabled. A configuration change alone does not establish a blob read.
+Response: Check exposure; restore approved setting if needed; investigate dummy-data access.
+Owner: Storage owner.
+
+## R-03
+Risk: Required lab records stop reaching the intended destination.
+Preventive restriction: Keep approved diagnostic routes; limit who can change them.
+Validation test — expected result: Known harmless event reaches intended destination. Not yet tested.
+Detective signal: Diagnostic-setting change; missing result from an agreed collection check. Check that an event was generated and allow for collection time before treating absence as a failure.
+Response: Check source, route, and destination; restore unintended change; note visibility gap.
+Owner: Monitoring owner.
+
+## Review before use
+- Does each restriction address its named risk?
+- Are expected allowed and denied results stated without claiming a test ran?
+- Does each signal support the question being investigated?
+- Is the first response action assigned to an owner?
+- Are proposed controls separate from observed results?
+
+Verified course plan date: 2026-10-21

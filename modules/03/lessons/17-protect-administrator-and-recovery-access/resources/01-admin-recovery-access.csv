@@ -1,0 +1,16 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 17: Protect Administrator and Recovery Access
+Resource: admin-recovery-access.csv
+Purpose: Record account separation, the tenant’s recovery-access route, ownership, and actual test outcomes without storing credentials.
+
+Section,Record,Account ID or setting,Purpose or policy,Role or authentication method category,Owner,Observed source,Checked at,Sign-in outcome,Administrator-page outcome,Obstacle or action,Next test date
+Account inventory,Ordinary work,,,,,,,,,,
+Account inventory,Privileged work,,,,,,,,,,
+Account inventory,Recovery account 1,,,,,,,,,,
+Account inventory,Recovery account 2,,,,,,,,,,
+Enforcement route,Security defaults or Conditional Access,,,,,,,,,,
+Policy inspection,Relevant policy 1,,,,,,,,,,
+Policy inspection,Relevant policy 2,,,,,,,,,,
+Recovery test,Recovery account 1,,,,,,,,,,
+Recovery test,Recovery account 2,,,,,,,,,,
+
+Verified course plan date: 2026-10-21

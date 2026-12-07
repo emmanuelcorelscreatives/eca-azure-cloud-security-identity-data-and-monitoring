@@ -1,0 +1,25 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 54: Review a Sample Defender Alert
+Resource: defender-alert-practice.txt
+Purpose: Clearly labeled constructed Defender for Cloud alert record for interpretation practice.
+
+PRACTICE RECORD — CONSTRUCTED EXAMPLE, NOT A LIVE ALERT
+Product context: Microsoft Defender for Cloud
+Alert ID: PRACTICE-001
+Alert title: Suspicious process relationship (illustrative)
+Severity: High
+Status: Active
+Reported activity time: 2025-02-12 14:04:00 UTC
+Alert created: 2025-02-12 14:08:00 UTC
+Affected resource: training-vm-01 (illustrative)
+Resource type: Virtual machine
+Subscription: training-subscription (illustrative)
+Description: A parent-child process relationship was reported on the virtual machine.
+Reported parent process: winword.exe
+Reported child process: powershell.exe
+Process command line: Not included
+Account: Not included
+Source IP: Not included
+Underlying event records: Not included
+Response action: Not recorded
+
+Verified course plan date: 2026-10-21

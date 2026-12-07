@@ -1,0 +1,28 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 26: Use Network Security Groups Correctly
+Resource: NSG traffic-path observation sheet
+Purpose: Record the applicable NSGs and trace one specific workload flow without changing rules.
+
+Workload virtual machine: ______
+Network interface: ______
+Virtual network and subnet: ______
+NSG associated with subnet, or none: ______
+NSG associated with interface, or none: ______
+Date and time observed: ______
+
+Traffic to evaluate:
+Direction: Inbound / Outbound
+Source address or range: ______
+Source port or range, if relevant: ______
+Destination address or range: ______
+Destination port or range: ______
+Protocol: ______
+
+Subnet NSG: first matching rule name ______; priority ______; action ______; matching fields checked ______.
+Interface NSG: first matching rule name ______; priority ______; action ______; matching fields checked ______.
+NSG decision for this specific traffic: ______
+Effective security rules inspected on this interface: Yes / No
+What the NSG decision does not establish about application or route reachability: ______
+
+Interpretation reminder: For inbound traffic, check the subnet NSG and then the interface NSG. For outbound traffic, check the interface NSG and then the subnet NSG. A packet must be allowed by every associated NSG on its path. Priorities order rules within one NSG, not across different NSGs.
+
+Verified course plan date: 2026-10-21

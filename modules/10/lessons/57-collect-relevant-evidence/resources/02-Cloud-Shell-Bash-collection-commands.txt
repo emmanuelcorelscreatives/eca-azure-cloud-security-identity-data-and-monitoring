@@ -1,0 +1,41 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 57: Collect Relevant Evidence
+Resource: Cloud Shell Bash collection commands
+Purpose: Provide reusable commands for the demonstrated, scoped lab exports.
+
+Replace placeholders with values from your authorized lab. Use Bash in Azure Cloud Shell. Check the selected account and subscription before exporting. Run each capture-time command only after its preceding export succeeds.
+
+set -euo pipefail
+umask 077
+DIR="$HOME/evidence-57"
+mkdir "$DIR" # Refuse an existing evidence directory; preserve earlier attempts.
+date -u +%Y-%m-%dT%H:%M:%SZ > "$DIR/collection-start-utc.txt"
+az account show --query '{subscription:id,tenant:tenantId,account:user.name}' --output json > "$DIR/account-context.json"
+cat "$DIR/account-context.json"
+
+RG="<your-resource-group>"
+WORKSPACE_ID="<workspace-guid>"
+START="<start-utc-YYYY-MM-DDTHH:MM:SSZ>"
+END="<end-utc-YYYY-MM-DDTHH:MM:SSZ>"
+STORAGE_RESOURCE_ID="<storage-account-resource-id-without-trailing-slash>"
+printf 'start_utc=%s\nend_utc=%s\nresource_group=%s\n' "$START" "$END" "$RG" > "$DIR/search-scope.txt"
+
+az monitor activity-log list --resource-group "$RG" --start-time "$START" --end-time "$END" --output json > "$DIR/activity-log.json"
+date -u +%Y-%m-%dT%H:%M:%SZ > "$DIR/activity-captured-at-utc.txt"
+
+QUERY="StorageBlobLogs | where TimeGenerated between (datetime($START) .. datetime($END)) | where _ResourceId =~ '$STORAGE_RESOURCE_ID' or _ResourceId startswith strcat('$STORAGE_RESOURCE_ID', '/') | project TimeGenerated, OperationName, StatusCode, BlobPath=tostring(parse_url(Uri).Path), AuthenticationType, RequesterObjectId, RequestIdHeader | order by TimeGenerated asc"
+printf '%s\n' "$QUERY" > "$DIR/storage-query.kql"
+az monitor log-analytics query --workspace "$WORKSPACE_ID" --analytics-query "$QUERY" --output json > "$DIR/storage-blob-logs.json"
+date -u +%Y-%m-%dT%H:%M:%SZ > "$DIR/storage-captured-at-utc.txt"
+
+SUBSCRIPTION_ID="$(az account show --query id --output tsv)"
+SCOPE="/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RG"
+az role assignment list --scope "$SCOPE" --include-inherited --all --output json > "$DIR/role-assignments.json"
+date -u +%Y-%m-%dT%H:%M:%SZ > "$DIR/roles-captured-at-utc.txt"
+
+# After checking that these are the intended, successfully created export files:
+sha256sum "$DIR/activity-log.json" "$DIR/storage-blob-logs.json" "$DIR/role-assignments.json" > "$DIR/sha256.txt"
+cat "$DIR/sha256.txt"
+
+Record the exact commands, each source and scope, capture times, the saved query, any failed attempt, and the final restricted destination in the evidence worksheet. Do not treat a file created by a failed command as a successful export.
+
+Verified course plan date: 2026-10-21

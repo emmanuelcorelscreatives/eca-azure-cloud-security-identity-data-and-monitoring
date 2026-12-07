@@ -1,0 +1,30 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 68: Run the Authorized Simulation
+Resource: Authorized simulation run record
+Purpose: Record the scoped access sequence and distinguish a live test from supplied evidence.
+
+Run mode: [live authorized test / supplied evidence review]
+Approval reference and approved test window: ______
+Controller account: ______  Test identity and object ID: ______
+Subscription and tenant: ______
+Storage account: ______  Container and assignment scope: ______
+Harmless blob name: ______  Expected harmless content or reference hash, if available: ______
+Existing storage-read log route and destination checked: ______
+Existing exercise alert and enabled state checked: ______
+Other direct, group, or inherited blob-read assignments checked: ______
+Other credential or access path that could affect the test: ______
+
+Record each row with a UTC timestamp, the account used, the exact scope or blob, the action, the observed result, and the saved evidence filename:
+1. Baseline assignment state: ______
+2. Baseline signed-in blob read and local-file check: ______
+3. Container-scoped Storage Blob Data Reader grant: ______
+4. Signed-in blob read after grant and local-file check: ______
+5. Removal of that specific assignment: ______
+6. Read attempt after removal and local-file check: ______
+7. Propagation wait, session refresh, and further attempts, if needed: ______
+8. Relevant log arrival and alert observation, if available: ______
+
+Stop conditions: baseline read already succeeds; the approved test window closes; the grant cannot be confirmed; the intended read does not succeed; reads continue after removal; or the required pre-run evidence route is absent. Record the condition instead of changing unrelated roles, network settings, or credentials.
+
+For supplied evidence: identify each supplied file, its stated time and source, and which of rows 1–6 it supports. Mark the run mode as supplied evidence review. Do not mark a supplied record as a live resource-control test.
+
+Verified course plan date: 2026-10-21

@@ -1,0 +1,42 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 30: Test Connectivity Without Opening Everything
+Resource: Connectivity outcome worksheet
+Purpose: Record the allowed and denied path checks without treating a single error as proof of its cause.
+
+Use one entry for the intended allowed path and one for the intended denied path. Fill values from actual command output and configuration observations; write 'not checked' or 'uncertain' where appropriate.
+
+INTENDED ALLOWED PATH
+Test time and time zone:
+Source client and network:
+Signed-in test user (name only; no token):
+Storage account and dummy blob:
+Destination host:
+Resolved address and DNS result:
+Route lookup result:
+HTTPS request result or exact error:
+Authenticated blob-download result or exact error:
+Relevant storage Networking setting or rule:
+Layer responsible, or uncertainty:
+Evidence location:
+
+INTENDED DENIED PATH
+Test time and time zone:
+Source client and network:
+Signed-in test user (confirm it matches the allowed-path user):
+Storage account and dummy blob (confirm they match):
+Destination host:
+Resolved address and DNS result:
+Route lookup result:
+HTTPS request result or exact error:
+Authenticated blob-download result or exact error:
+Relevant storage Networking setting or rule:
+Layer responsible, or uncertainty:
+Evidence location:
+
+ADMINISTRATIVE RECOVERY CHECK
+Approved connection to permitted client tested? Record outcome:
+Authorized administrator able to inspect storage account Networking settings? Record outcome:
+Any access deliberately changed during testing? Record what changed, or 'none':
+
+Interpretation: A successful lookup answers a DNS question, not an access question. A route lookup shows the selected local route, not end-to-end delivery. An HTTP response from an unauthenticated account request is not a successful blob read. Compare authenticated reads made by the same user against the same dummy blob before attributing a difference to the network path. Preserve exact errors and mark any unresolved cause as uncertain.
+
+Verified course plan date: 2026-10-21

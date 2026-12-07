@@ -1,0 +1,8 @@
+E6 — fictional exercise authorization (not real approval)
+Window: 2026-04-18T14:00:00Z through 2026-04-18T14:20:00Z
+Controller: controller-01
+Test requester: test-user-01
+Approved scope: the training container of the fictional lab storage account
+Approved object: dummy.txt; synthetic only
+Approved sequence: baseline read check, temporary container-level Storage Blob Data Reader grant, read, removal of only that grant, read retest.
+Excluded: any other user, container, account, credential, policy or network change.

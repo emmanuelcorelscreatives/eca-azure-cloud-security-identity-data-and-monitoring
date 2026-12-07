@@ -1,0 +1,16 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 4: Prepare Accounts and Required Permissions
+Resource: lab-account-permissions.csv
+Purpose: Editable planning matrix for authorized setup, routine administration, and testing. Replace placeholder identities and scopes with approved ones; update verification and status only from actual checks or owner confirmations.
+
+Phase,Identity,Action,Permission plane,Scope,Approval owner,Verification,Status
+Setup,setup-person,Create training resource group,Azure resource,Approved subscription,Subscription owner,Check subscription access,Pending
+Setup,setup-person,Prepare test user accounts,Entra directory,Approved tenant,Tenant identity administrator,Confirm directory authorization,Pending
+Routine,routine-admin,Manage lab configuration,Azure resource,Training resource group,Lab owner,Check resource group access,Pending
+Exercise,exercise-controller,Coordinate approved temporary access change and removal,Azure resource,Training resource group,Lab owner,Confirm exercise authorization,Pending
+Routine,incident-responder,Review lab monitoring records,Azure resource,Training workspace,Lab owner,Check workspace access,Pending
+Routine,incident-responder,Review Entra sign-in records,Entra directory,Approved tenant,Tenant identity administrator,Confirm directory record access,Pending
+Routine,workload-identity,Use required dummy secret,Azure resource,Lab vault,Lab owner,Check workload access,Pending
+Testing,allowed-test-user,Attempt authorized dummy blob read,Azure data,Lab container,Lab owner,Test authorized read,Pending
+Testing,denied-test-user,Attempt denied dummy blob read,Azure data,Lab container,Lab owner,Test expected denial,Pending
+
+Verified course plan date: 2026-10-21

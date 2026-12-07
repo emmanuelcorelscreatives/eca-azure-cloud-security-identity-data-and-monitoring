@@ -1,0 +1,46 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 10: Rate Risk with Evidence
+Resource: Risk rating worksheet
+Purpose: Reusable fields, rating definitions, and a clearly marked practice entry for evidence-based likelihood and impact judgments.
+
+RISK ENTRY — copy once per event
+Event: [specific action and affected asset]
+Period: [time window for the likelihood judgment]
+Context: [data, dependencies, access paths, and exercise boundaries relevant to this event]
+Observed condition or supplied case information: [state only what the record establishes]
+Evidence reference: [record name or location, source, and observation date; mark practice material as such]
+Not established: [important facts the evidence does not establish]
+Likelihood: [Unlikely / Possible / Likely]
+Likelihood rationale: [explain the route, opportunity, time period, and uncertainties]
+Impact: [Low / Moderate / High]
+Impact rationale: [explain the consequence if the named event occurs]
+Assumptions: [statements relied on but not established]
+Evidence to check: [specific unanswered questions]
+Revision trigger: [finding that would change either rating]
+Owner / review date: [complete for your lab]
+
+WORKING SCALE
+Unlikely: The event needs several conditions that available information does not suggest are present within the stated period.
+Possible: A plausible route exists, but important conditions or opportunities remain uncertain.
+Likely: Stronger evidence supports an accessible route and an opportunity within the stated period.
+Low impact: Limited effect within a dummy-only exercise.
+Moderate impact: Meaningful interruption or a wider affected set.
+High impact: Serious consequences beyond that limited setting.
+These labels are contextual judgments, not measured probabilities. Apply likelihood to the named event during the stated period; apply impact to its consequence if it occurs.
+
+PRACTICE ENTRY — illustrative case, not a live-account finding
+Event: Unintended test-group member reads a dummy blob.
+Period: Seven-day exercise.
+Context: Dedicated storage account containing dummy files only.
+Supplied case information: A practice access-review note describes an extra test group assigned Storage Blob Data Reader at storage-account scope.
+Evidence reference: Practice case note; no live account inspection.
+Not established: Whether an unintended identity belongs to the group, whether its client can reach the service, or whether a read occurs.
+Likelihood: Possible.
+Likelihood rationale: The described assignment offers a plausible route, but membership, client path, and opportunity during the seven days are unknown.
+Impact: Low.
+Impact rationale: The named event is a read of dummy files in the stated limited exercise, not a change or deletion.
+Assumptions: Only dummy files are present; there is no shared workload; the exercise lasts seven days.
+Evidence to check: Group membership, exact assignment scope, account contents, relevant client reachability, and an applicable read record if collected.
+Revision trigger: Reconsider likelihood if membership or a usable path is established; reconsider impact if non-dummy data is found.
+Owner / review date: Complete when applying the entry to your lab.
+
+Verified course plan date: 2026-10-21

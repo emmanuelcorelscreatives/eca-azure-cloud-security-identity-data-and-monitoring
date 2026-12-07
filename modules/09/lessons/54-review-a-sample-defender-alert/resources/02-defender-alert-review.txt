@@ -1,0 +1,13 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 54: Review a Sample Defender Alert
+Resource: defender-alert-review.txt
+Purpose: Completed example review separating supplied alert details, interpretation, unsupported conclusions, and information requests.
+
+PRACTICE REVIEW — PRACTICE-001
+Stated in practice record: High severity; Active status.
+Stated in practice record: Activity reported 2025-02-12 14:04:00 UTC; alert created 2025-02-12 14:08:00 UTC.
+Stated in practice record: training-vm-01 (illustrative); reported parent winword.exe and child powershell.exe.
+Interpretation: Examine process activity for this resource around the reported time.
+Not established: Command run; responsible account; malicious intent; ongoing execution; wider impact; response taken.
+Information to request: Underlying process event; command line and account if available; related records for the same resource and time; any recorded response action.
+
+Verified course plan date: 2026-10-21

@@ -1,0 +1,13 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 6: Build the Lab Inventory
+Resource: lab-inventory.csv
+Purpose: Editable example inventory that separates proposed lab resources from resources confirmed in the authorized subscription.
+
+Scope,ResourceType,PlannedName,Region,Purpose,Owner,DeploymentStatus,TeardownStatus
+Authorized subscription,Resource group,rg-azsec-training-01,East US,Dedicated training boundary,security-lab-owner,Planned,Remove after evidence is preserved
+rg-azsec-training-01,Storage account,stazsectrain01,East US,Dummy blob data,security-lab-owner,Planned,Remove after evidence is preserved
+rg-azsec-training-01,Blob container,lab-dummy-data,East US,Dummy blob container in stazsectrain01,security-lab-owner,Planned,Remove after evidence is preserved
+rg-azsec-training-01,Key Vault,kv-azsec-training-01,East US,Dummy credential,security-lab-owner,Planned,Remove after evidence is preserved
+rg-azsec-training-01,Log Analytics workspace,law-azsec-training-01,East US,Collected lab logs,security-lab-owner,Planned,Remove after evidence is preserved
+rg-azsec-training-01,Test workload,Pending,East US,Workload using lab services,security-lab-owner,Planned,Remove after evidence is preserved
+
+Verified course plan date: 2026-10-21

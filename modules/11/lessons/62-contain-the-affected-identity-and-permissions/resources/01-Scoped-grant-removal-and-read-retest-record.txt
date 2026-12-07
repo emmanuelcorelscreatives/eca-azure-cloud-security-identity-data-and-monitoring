@@ -1,0 +1,24 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 62: Contain the Affected Identity and Permissions
+Resource: Scoped grant removal and read-retest record
+Purpose: Record the precise permission change and distinguish portal confirmation from tested loss of blob access.
+
+Lab subscription ID: __________
+Storage account / resource ID: __________
+Container and dummy blob: __________
+Authorized controller: __________
+Test identity and verified Azure CLI sign-in: __________
+Assignment principal / object ID: __________
+Role: __________
+Exact assignment scope: __________
+Before removal — UTC time: __________; download command with --auth-mode login: __________; actual response: __________
+Removal — UTC confirmation time: __________; assignment selected: __________; portal verification of that assignment's removal: __________
+Fresh test-user sign-in — UTC time: __________; identity and subscription check: __________
+After removal — UTC time: __________; same-target download command with --auth-mode login: __________; actual response: __________
+Retries, if needed — UTC time and actual response for each: __________
+If access persists, inspect direct, group, and inherited assignments. Findings and owner of any separately authorized change: __________
+If a download fails, identify whether the observed failure establishes an authorization denial or has another cause: __________
+Evidence of exposed session or credential, if any, and identity owner for a matching response: __________
+Conclusion — demonstrated read stopped / read persists / inconclusive: __________
+Evidence references: __________
+
+Verified course plan date: 2026-10-21

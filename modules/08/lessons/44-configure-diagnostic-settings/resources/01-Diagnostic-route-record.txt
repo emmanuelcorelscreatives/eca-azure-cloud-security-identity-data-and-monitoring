@@ -1,0 +1,40 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 44: Configure Diagnostic Settings
+Resource: Diagnostic route record
+Purpose: Record each configured route and check its categories and destination without treating configuration as proof of ingestion.
+
+Training workspace: __________
+Workspace subscription: __________
+
+1. Subscription Activity Log
+Lab subscription: __________
+Setting name: __________
+Selected categories: __________
+Destination workspace: __________
+Setting reopened and selections checked (date and initials): __________
+
+2. Storage Blob service
+Storage account: __________
+Service scope: Blob
+Setting name: __________
+Selected categories (consider StorageRead, StorageWrite, StorageDelete): __________
+Destination workspace: __________
+Setting reopened at Blob service scope and selections checked: __________
+
+3. Key Vault
+Vault: __________
+Setting name: __________
+Selected categories (consider AuditEvent): __________
+Destination workspace: __________
+Setting reopened and selections checked: __________
+
+4. Microsoft Entra, if permitted
+Tenant: __________
+Available log views: __________
+Tenant-level diagnostic setting configured? Yes / No
+Selected categories, if configured: __________
+Destination workspace, if configured: __________
+Setting reopened and selections checked, if configured: __________
+
+Configuration check: Each recorded category and destination matches its intended scope. Event arrival and retention are separate checks.
+
+Verified course plan date: 2026-10-21

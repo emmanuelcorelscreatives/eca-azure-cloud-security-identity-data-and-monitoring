@@ -1,0 +1,32 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 33: Protect Data in Transit and at Rest
+Resource: storage-protection-check.txt
+Purpose: Record observed storage-account transport and encryption settings without treating either as proof of authorization.
+
+Storage-account protection check
+
+Storage account: 
+Subscription: 
+Resource group: 
+Inspection date and time, including time zone: 
+Inspector: 
+
+Transport — Azure portal > storage account > Configuration
+Secure transfer required, observed value: 
+Observation or evidence reference: 
+Follow-up owner, if needed: 
+
+Encryption — Azure portal > storage account > Encryption
+Observed key-management selection: 
+Storage services inspected and what the page showed: 
+Observation or evidence reference: 
+Follow-up owner, if needed: 
+
+Interpretation
+What the observed transport setting supports: 
+What the observed encryption settings support: 
+What these settings do NOT establish about who can read a blob: 
+Separate reference to the lab's access-control check, if available: 
+
+Leave any field you did not inspect blank or mark it not inspected. Record displayed values before writing conclusions.
+
+Verified course plan date: 2026-10-21

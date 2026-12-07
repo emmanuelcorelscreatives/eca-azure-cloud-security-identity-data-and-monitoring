@@ -1,0 +1,37 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 55: Introduce the Exercise Scenario
+Resource: exercise-scenario.txt
+Purpose: Keep the authorized four-action scenario and its eventual observed outcomes separate.
+
+Exercise type: planned, authorized training; no live compromise claimed.
+Area: dedicated training subscription, resource group, storage account, and container.
+Test identity: exercise-reader (dedicated test identity, not an administrator).
+Object: sample.txt (harmless dummy blob in the exercise container).
+Role and scope: Storage Blob Data Reader at the exercise container.
+
+Fill in before the exercise:
+Authorized controller: ___
+Responder: ___
+Exercise window: ___
+Training subscription and resource group: ___
+Storage account and exercise container: ___
+Exact test identity: ___
+Dummy blob and confirmation that it contains no secrets or personal data: ___
+Intended identity-based access path: ___
+
+Planned sequence:
+1. Grant: controller assigns Storage Blob Data Reader to the test identity at the exercise container.
+2. Read: test identity attempts to read the dummy blob through the intended path.
+3. Remove: controller removes that one exercise assignment.
+4. Later attempt: after removal takes effect, the same identity tries the same read through the same path. Expected outcome: denial if no other access exists.
+
+Controller boundary: authorize and own the planned changes; keep them within the agreed training scope.
+Responder boundary: examine the surprising grant as a signal, not as proof of a live compromise.
+Optional unusual sign-in sample: ___ (label as a training sample; do not assume a connection to the blob read).
+
+Observed outcomes—leave blank until tested:
+First read attempt and result: ___
+Assignment removal and effective state: ___
+Later read attempt and result: ___
+If the later result differs from the expectation, what remains unexplained: ___
+
+Verified course plan date: 2026-10-21

@@ -1,0 +1,30 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 51: Prioritize Relevant Recommendations
+Resource: Recommendation decision and verification record
+Purpose: Record a scoped remediation decision and distinguish direct resource evidence from recommendation status.
+
+Recommendation name: __________
+Recommendation detail and affected-resource reference: __________
+Subscription and resource group: __________
+Affected resource name: __________
+Why this finding matters to the lab: __________
+Expected effect on permitted clients: __________
+Change owner and authorization: __________
+Before change — observed resource setting, value, and time: __________
+Decision — change / no change / approval needed: __________
+Action taken, if authorized: __________
+After change — resource reopened, setting, value, and time: __________
+Optional read-only property check — subscription ID, command, actual result, and time: __________
+Client behavior actually tested and observed, if any: __________
+Recommendation status and observation time: __________
+Difference between recommendation status and direct resource evidence, if any: __________
+Remaining question and owner: __________
+
+Optional Azure Cloud Shell Bash commands; replace placeholders with your own identifiers before use:
+RG='<your-training-resource-group>'
+ACCOUNT='<your-training-storage-account>'
+az account show --query "{name:name,id:id}" --output table
+az storage account show --resource-group "$RG" --name "$ACCOUNT" --query "enableHttpsTrafficOnly" --output tsv
+If the subscription is wrong, select the intended one and repeat the read-only check:
+az account set --subscription '<your-subscription-id>'
+
+Verified course plan date: 2026-10-21

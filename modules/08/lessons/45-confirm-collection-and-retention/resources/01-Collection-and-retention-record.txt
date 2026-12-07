@@ -1,0 +1,61 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 45: Confirm Collection and Retention
+Resource: Collection and retention record
+Purpose: Record the known action, observed source and destination evidence, retention, costs, and visibility limits without treating an empty result as proof of no activity.
+
+Lab subscription: __________
+Training resource group: __________
+Training Log Analytics workspace: __________
+
+PRIMARY TEST — RESOURCE-GROUP TAG
+Authorized identity used: __________
+Tag name and value: __________
+Action time and time zone: __________
+Portal outcome: completed / rejected / other: __________
+
+SOURCE CHECK — SUBSCRIPTION ACTIVITY LOG
+Subscription and time range viewed: __________
+Resource-group filter: __________
+Check time and time zone: __________
+Event observed? yes / no / access unavailable
+If observed: operation __________; status __________; event time __________; resource ID __________; correlation ID, if shown __________
+
+ROUTE CHECK
+Subscription diagnostic setting name: __________
+Selected Activity Log category relevant to test: __________
+Saved destination workspace: __________
+
+WORKSPACE COLLECTION CHECK
+Workspace and query time range: __________
+Query: AzureActivity | where TimeGenerated > ago(4h) | order by TimeGenerated desc | take 50
+First check time: __________; matching row observed? yes / no
+Later check time, if needed: __________; matching row observed? yes / no
+If observed: table __________; operation __________; status __________; event time __________; resource ID __________; correlation ID, if available __________
+Evidence location or sanitized export reference: __________
+Collection conclusion: observed in workspace / not yet confirmed / unable to check
+Reason and scope of any unsuccessful check: __________
+
+OPTIONAL BLOB-READ TEST — ONLY IF ALREADY ROUTED
+Storage account and blob service diagnostic setting: __________
+Read category selected? __________; destination workspace: __________
+Dummy container and blob: __________; authorized download time: __________
+Actual destination table: StorageBlobLogs / AzureDiagnostics / other: __________
+Matching read record observed? yes / no / test not run
+Evidence reference and any limitation: __________
+
+RETENTION AND COST
+Table checked: __________
+Analytics retention displayed: __________
+Total retention displayed, if applicable: __________
+Table-specific or inherited workspace setting: __________
+Workspace default checked, if applicable: __________
+Date settings were checked: __________
+Usage and estimated costs reviewed on: __________
+Potential ingestion or retention cost to revisit in lab plan: __________
+
+VISIBILITY LIMITS
+Sources not routed or not tested: __________
+Permissions or licensing limiting a check: __________
+What the observed event proves: __________
+What remains unconfirmed: __________
+
+Verified course plan date: 2026-10-21

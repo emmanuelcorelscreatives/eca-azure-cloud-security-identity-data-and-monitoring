@@ -1,0 +1,66 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 66: Conduct a Lessons-Learned Review
+Resource: Lessons-learned review worksheet
+Purpose: Record evidence-linked findings, uncertainty, decisions, and follow-up work for the authorized lab exercise.
+
+# Lessons-learned review
+
+Review date and time zone: [actual date and time zone]
+Review approver: [name]
+Lab resources and scope: [identify only relevant resources]
+Authorized exercise window: [start and end]
+Approved exercise plan: [reference]
+Review question: What enabled temporary access, how was it detected and removed, and what remains uncertain?
+
+## Evidence index
+For every item, record its ID, source, covered time range and time zone, query or filter where applicable, and location of the preserved, access-controlled record. Sanitize shared copies.
+E1 — Approved plan: [details]
+E2 — Azure Activity Log role-assignment and removal records: [details]
+E3 — Storage data-access records, if collected: [details or collection limitation]
+E4 — Allowed and denied access-test records: [details]
+E5 — Response and restoration notes: [details]
+Other evidence: [ID and details]
+
+## Observations in time order
+[Time] | [Identity] | [Resource and scope] | [Operation] | [Recorded result] | [Evidence ID and record reference]
+[Add a row for each observed event. Do not label an unverified planned step as completed.]
+
+## Supported cause and response effect
+Access mechanism: [specific explanation, limited to linked observations; cite IDs]
+Reason the action was authorized: [approved-plan reference; do not infer intent from a log]
+Removal and retest: [what was removed, the tested identity and path, the observed result; cite IDs]
+Limits of conclusion: [other identities, methods, resources, or periods not tested]
+
+## Contributing weaknesses
+Confirmed condition | Evidence IDs | How it could have affected exposure or detection | Owner
+[Enter only conditions supported by checked records. Keep plausible but untested conditions below.]
+Open questions and checks: [question | evidence needed | owner | target date]
+
+## Residual risks
+Gap or untested path: [describe]
+What the evidence establishes: [cite IDs]
+What remains unknown: [describe without claiming absence of activity]
+Possible consequence: [describe]
+Next evidence-gathering step: [describe]
+Decision owner and date: [named person; actual date]
+Disposition: [open | closed with linked evidence | accepted by named decision owner]
+
+## Owned follow-up actions
+Action ID: [ID]
+Type: [preventive or detective]
+Linked finding or proposed safeguard: [finding and evidence IDs, or mark as proposal]
+Specific change: [what will be changed]
+Owner who accepts the action: [named person]
+Target date: [actual YYYY-MM-DD]
+Verification test and expected observable result: [describe]
+Verification evidence: [record reference, once performed]
+Status: [open | blocked | verified]
+Repeat for each action. Treat event ingestion and notification delivery as separate verification checks when both matter.
+
+## Decisions and review
+Cause reviewed by and date: [name and date]
+Residual-risk decisions: [decision, named owner, date, evidence reference]
+Next action-review date: [actual date]
+Preserved evidence location and access owner: [restricted location and owner]
+Final reading check: Are observations distinct from inferences? Are weaknesses supported rather than merely plausible? Does every verified action link to a test result? Are remaining risks and open actions assigned to named people?
+
+Verified course plan date: 2026-10-21

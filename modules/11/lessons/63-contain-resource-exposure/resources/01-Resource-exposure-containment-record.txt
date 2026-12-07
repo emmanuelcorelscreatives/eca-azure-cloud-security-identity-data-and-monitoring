@@ -1,0 +1,31 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 63: Contain Resource Exposure
+Resource: Resource exposure containment record
+Purpose: Capture the intended boundary, the exact changes made, and separate allowed and denied test outcomes.
+
+Training resource group: ______
+Storage account and dummy blob: ______
+Approved design: approved public egress / private endpoint / other: ______
+Approved client and actual egress address or private path: ______
+Excluded client and actual egress address or path: ______
+Administrative path confirmed before changes: ______
+
+Compare observed state with intended state:
+Public network access — observed: ______; intended: ______
+Default network action — observed: ______; intended: ______
+IP rules — observed: ______; intended: ______
+Virtual-network rules and bypass — observed: ______; intended: ______
+Allow Blob anonymous access — observed: ______; intended: ______
+Dummy container access level — observed: ______; intended: ______
+
+Change record: time ______; setting or specific rule ______; reason it was unintended ______; action taken ______; legitimate path preserved ______. Repeat for each change. Do not remove unrelated rules.
+
+Readback: time ______; public network access ______; default action ______; remaining rules and bypass ______; anonymous-access setting ______; container access level ______.
+
+Test 1, approved path: time ______; client and actual path ______; signed-in identity ______; known dummy blob operation ______; observed result ______; expected result: permitted read.
+Test 2, excluded path: time ______; client and actual path ______; same signed-in identity confirmed ______; same operation ______; observed result ______; expected result: blob properties not returned.
+Test 3, anonymous request from approved path: time ______; blob URL without token ______; observed result ______; expected result: blob content not returned.
+Earlier permission-removal retest, recorded separately: reference ______.
+
+If an outcome differs from expectation: specific identity, route, rule, or data-access setting to investigate ______; correction ______; time and results of repeated allowed and denied tests ______. Completion decision and owner: ______.
+
+Verified course plan date: 2026-10-21

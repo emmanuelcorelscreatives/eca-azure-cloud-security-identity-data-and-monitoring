@@ -1,0 +1,28 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 6: Build the Lab Inventory
+Resource: lab-inventory-notes.txt
+Purpose: Companion record for the resource-group tags, account boundaries, and checks that do not fit cleanly in the CSV.
+
+Training resource group: rg-azsec-training-01
+Authorized subscription: [enter the subscription selected in the portal]
+Approved resource-group region: [enter the region checked in Overview]
+Accountable owner: [replace security-lab-owner with the approved owner alias]
+
+Planned resource-group tags:
+Environment = Training
+Project = AzureSecurityLab
+Owner = [approved owner alias]
+Teardown = Planned
+
+Inventory rules:
+- Change DeploymentStatus from Planned to Observed only after checking the actual name and type in Azure.
+- Replace example names and regions with the authorized choices. A proposed name does not reserve a storage account or vault name.
+- Record the actual region for each resource; the resource group's metadata region does not determine it.
+- Keep test users and groups in the permission matrix or identify them explicitly as outside the resource group.
+- Use the prior permission matrix for setup, routine, and test access. Use the prior cost-control plan for the budget alert and teardown date.
+- Before removal, follow that plan for preserving the required evidence.
+
+Portal check date: [enter date]
+Resource-group observation: [found / not yet created]
+Unexpected items or ownership questions: [enter observations or none]
+
+Verified course plan date: 2026-10-21

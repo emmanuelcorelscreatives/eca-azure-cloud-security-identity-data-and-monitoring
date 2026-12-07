@@ -1,0 +1,19 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 28: Apply Service-Specific Firewalls
+Resource: Firewall verification commands
+Purpose: Provide repeatable requests for the two client locations without printing blob or secret contents.
+
+In each terminal, set these variables to your existing lab resource names before testing:
+STORAGE_ACCOUNT='REPLACE_WITH_STORAGE_ACCOUNT_NAME'
+CONTAINER='REPLACE_WITH_CONTAINER_NAME'
+BLOB='REPLACE_WITH_DUMMY_BLOB_NAME'
+VAULT_NAME='REPLACE_WITH_VAULT_NAME'
+
+Run as the same signed-in user from the workload virtual machine and the outside workstation:
+az storage blob show --account-name "$STORAGE_ACCOUNT" --container-name "$CONTAINER" --name "$BLOB" --auth-mode login --query name --output tsv
+
+Run from each location to inspect the vault's network and authentication responses without requesting a secret value:
+curl -i "https://${VAULT_NAME}.vault.azure.net/secrets?api-version=7.4"
+
+Record the actual response from each location. A vault authentication challenge does not establish permission to retrieve a secret.
+
+Verified course plan date: 2026-10-21

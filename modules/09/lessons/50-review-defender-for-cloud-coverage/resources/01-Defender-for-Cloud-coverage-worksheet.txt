@@ -1,0 +1,30 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 50: Review Defender for Cloud Coverage
+Resource: Defender for Cloud coverage worksheet
+Purpose: Record observed plan scope, lab resource types, posture visibility, and evidence without equating inventory or recommendations with workload protection.
+
+DEFENDER FOR CLOUD COVERAGE REVIEW
+Review date and time: [include time zone]
+Subscription name: [as displayed]
+Subscription ID: [store securely or use a sanitized reference]
+Training resource group: [as observed]
+Reviewer: [name]
+
+PLAN RECORD
+| Plan | Portal status as displayed | Applicable lab resource type | Tier or scope settings observed | Trial end date or billing question | Evidence: page and capture time |
+| Foundational CSPM | [observe] | [observe] | [observe] | [if applicable] | [record] |
+| Defender CSPM | [observe] | [observe] | [observe] | [observe or ask owner] | [record] |
+| Defender for Storage | [observe] | [storage accounts found, or not applicable] | [observe] | [observe or ask owner] | [record] |
+| Defender for Key Vault | [observe] | [vaults found, or not applicable] | [observe] | [observe or ask owner] | [record] |
+| Defender for Servers | [observe] | [server resources found, or not applicable] | [observe] | [observe or ask owner] | [record] |
+| Other displayed plan relevant to the lab | [observe] | [observe] | [observe] | [observe or ask owner] | [record] |
+
+INVENTORY AND POSTURE RECORD
+| Observed lab resource type | Resource group | Matching plan and observed status | Recommendation title and affected type, if visible | Evidence: page and capture time |
+| [observe] | [observe] | [copy from plan record] | [observe, or write none visible] | [record] |
+
+Secure score for selected scope, if visible: [value and capture time, or not visible]
+Scope or coverage question requiring confirmation: [question and owner]
+
+Reading rule: A resource visible in Inventory is not proof that its workload plan is enabled. A plan's subscription status does not, on its own, prove coverage for every resource. Record an unavailable resource type as not applicable to the current lab inventory, not as a plan status. Do not change plan settings during this review.
+
+Verified course plan date: 2026-10-21

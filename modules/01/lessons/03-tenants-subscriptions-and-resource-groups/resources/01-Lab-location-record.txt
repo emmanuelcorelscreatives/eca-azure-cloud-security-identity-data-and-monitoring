@@ -1,0 +1,26 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 3: Tenants, Subscriptions and Resource Groups
+Resource: Lab location record
+Purpose: Record the three boundaries checked in the portal without treating a planned resource group as an existing one.
+
+Tenant name: ____________________
+Tenant ID (store privately): ____________________
+Tenant checked in: Microsoft Entra ID > Overview
+
+Approved subscription name: ____________________
+Subscription ID (store privately): ____________________
+Associated tenant matches the intended tenant: Yes / No / Not determined
+Subscription checked in: Subscriptions > selected subscription > Overview
+
+Dedicated training resource-group name: ____________________
+Group status: Already exists / Planned, not yet created
+Subscription containing, or intended to contain, the group: ____________________
+Existing group's Subscription column checked, if applicable: Yes / Not applicable
+Intended region, recorded separately from group location: ____________________
+
+Location decision: Confirmed / Leave undecided
+Reason if undecided: ____________________
+
+Reference: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
+Reference: https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview
+
+Verified course plan date: 2026-10-21

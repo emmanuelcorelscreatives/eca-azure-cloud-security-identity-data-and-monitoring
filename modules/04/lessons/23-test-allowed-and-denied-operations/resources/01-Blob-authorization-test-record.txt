@@ -1,0 +1,35 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 23: Test Allowed and Denied Operations
+Resource: Blob authorization test record
+Purpose: Record expected and observed results for the two dedicated test identities without treating connectivity failures as permission denials.
+
+Use only dedicated test identities and an existing, harmless dummy blob. Before testing, record the storage account, container, blob, subscription, and time zone. In the storage account’s Access control (IAM) > Check access view, record each test user’s direct, group, and inherited assignments and their scopes.
+
+Test 1 — reader test user; download existing dummy blob; expected: allowed.
+Test 2 — reader test user; upload a harmless probe blob; expected: denied.
+Test 3 — reviewer test user; download the same dummy blob; expected: denied.
+
+For EACH test, complete: timestamp and time zone | signed-in user | subscription | target account/container/blob | operation | expected outcome | actual command response and outcome | evidence filename or reference | permission interpretation | alternative explanation checked. Mark a result inconclusive if the error instead indicates a wrong target, unavailable network path, or another non-permission problem. If an unexpected upload succeeds, note whether the probe blob exists; do not change assignments before recording the finding.
+
+Bash command templates; replace the uppercase values with your real lab values:
+ACCOUNT='YOUR_ACCOUNT_NAME'
+CONTAINER='YOUR_CONTAINER_NAME'
+BLOB='YOUR_EXISTING_DUMMY_BLOB'
+TEST_DIR="$(mktemp -d)"
+az login --use-device-code
+az account show --query '{user:user.name,subscription:name,id:id}' -o json
+az storage blob download --account-name "$ACCOUNT" --container-name "$CONTAINER" --name "$BLOB" --file "$TEST_DIR/reader-read-test.txt" --auth-mode login
+ls -l "$TEST_DIR/reader-read-test.txt"
+printf 'dummy upload check\n' > "$TEST_DIR/upload-test.txt"
+az storage blob upload --account-name "$ACCOUNT" --container-name "$CONTAINER" --name "permission-probe.txt" --file "$TEST_DIR/upload-test.txt" --auth-mode login
+az logout
+az login --use-device-code
+az account show --query '{user:user.name,subscription:name,id:id}' -o json
+az storage blob download --account-name "$ACCOUNT" --container-name "$CONTAINER" --name "$BLOB" --file "$TEST_DIR/reviewer-read-test.txt" --auth-mode login
+ls -l "$TEST_DIR/reviewer-read-test.txt"
+
+Microsoft Learn references:
+https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-data-operations-cli
+https://learn.microsoft.com/en-us/azure/role-based-access-control/check-access
+https://learn.microsoft.com/en-us/azure/storage/blobs/assign-azure-role-data-access
+
+Verified course plan date: 2026-10-21

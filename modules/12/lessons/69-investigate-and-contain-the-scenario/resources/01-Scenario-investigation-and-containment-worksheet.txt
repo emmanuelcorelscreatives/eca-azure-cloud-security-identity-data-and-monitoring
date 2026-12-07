@@ -1,0 +1,51 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 69: Investigate and Contain the Scenario
+Resource: Scenario investigation and containment worksheet
+Purpose: Record a traceable event sequence, the scoped access decision, and separate negative and positive test results without supplying fictional outcomes.
+
+CASE DETAILS
+Exercise record reference: __________
+Lab subscription/resource group: __________
+Storage account / container / dummy object: __________
+Temporary assignment identity / role / exact scope: __________
+Exercise window and time zone: __________
+
+EVIDENCE INDEX
+Evidence ID | Source (Activity log, StorageBlobLogs, test note, or optional sign-in log) | Original event time and time zone | Saved file or direct link | Query/filter or test method | Collected by and collection time
+__________ | __________ | __________ | __________ | __________ | __________
+
+TIMELINE — add one row for each event or observation; preserve the source timestamp
+Recorded time and time zone | Action | Actor | Target and scope | Observed result | Evidence ID | Request/event/correlation identifier if present | What the evidence establishes | Inference or unresolved link
+__________ | __________ | __________ | __________ | __________ | __________ | __________ | __________ | __________
+
+CONTAINMENT DECISION
+Temporary assignment to remove or confirm removed: __________
+Authorized action owner: __________
+Why this scope and assignment: __________
+Expected effect on dedicated test identity: __________
+Authorized workload access to preserve: __________
+If the wrong assignment was affected, approved scoped rollback owner and steps: __________
+
+ACCESS TESTS — record each test separately
+Test identity and type (dedicated test / approved workload): __________
+Test time and time zone: __________
+Client and network path used: __________
+Storage account / container / dummy object: __________
+Operation attempted: __________
+Actual response, including error where applicable: __________
+Evidence ID for test output: __________
+If denied, evidence distinguishing authorization from network or sign-in failure: __________
+Retest time and result, if propagation required: __________
+
+FINDING
+Grant evidence: __________
+Dummy-read evidence: __________
+Removal evidence and current assignment observation: __________
+Dedicated test identity’s later read result: __________
+Approved workload’s read result: __________
+Inferred links and remaining gaps: __________
+Containment status (validated / not validated / pending) and reason: __________
+Action owner and follow-up: __________
+
+Microsoft documentation for the interfaces and records used: https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log ; https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity ; https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/storagebloblogs ; https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal
+
+Verified course plan date: 2026-10-21

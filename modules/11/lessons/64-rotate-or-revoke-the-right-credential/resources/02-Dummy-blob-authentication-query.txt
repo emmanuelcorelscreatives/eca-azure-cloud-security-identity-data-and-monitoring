@@ -1,0 +1,15 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 64: Rotate or Revoke the Right Credential
+Resource: Dummy blob authentication query
+Purpose: Find blob read events in the training workspace without presuming an authentication result.
+
+In the Azure portal, open the training Log Analytics workspace and select Logs. Replace dummy-read.txt with the actual dummy blob filename. Adjust the time range to cover the investigated event, then run:
+
+StorageBlobLogs
+| where TimeGenerated > ago(24h)
+| where Uri contains 'dummy-read.txt'
+| project TimeGenerated, OperationName, AuthenticationType, StatusCode, CallerIpAddress, Uri
+| order by TimeGenerated desc
+
+Select the relevant read record using its time, resource, operation, and result. AuthenticationType distinguishes OAuth, AccountKey, and SAS requests; a SAS value alone does not identify its signing or revocation route. Preserve the query and the event reference with the decision record.
+
+Verified course plan date: 2026-10-21

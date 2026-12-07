@@ -1,0 +1,23 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 65: Recover and Validate Service
+Resource: Recovery validation record
+Purpose: Capture separate evidence for restoration, integrity, intended access, and continuing visibility.
+
+Recovery case or exercise ID: ____
+Storage account / container / dummy blob, or affected setting: ____
+Restoration method and time: ____
+Operator identity and command or action performed: ____
+Pre-change trusted reference: ____
+Reference creation date and location: ____
+Reference SHA-256 hash, if available: ____
+Downloaded restored-object SHA-256 hash: ____
+Byte comparison result and evidence location: ____
+Authorized operator read — identity, path, time, observed result: ____
+Intended workload read — identity, usual path, time, observed result: ____
+Baseline settings checked — expected value, observed value, match or difference: ____
+Blob diagnostic route — enabled categories or category group and workspace destination: ____
+Log query time window and query saved at: ____
+Observed events — time, operation, result, identity if available, evidence location: ____
+Visibility gaps or pending checks: ____
+Overall status: record integrity, intended access, and visibility separately; do not mark an untested check as passed.
+
+Verified course plan date: 2026-10-21

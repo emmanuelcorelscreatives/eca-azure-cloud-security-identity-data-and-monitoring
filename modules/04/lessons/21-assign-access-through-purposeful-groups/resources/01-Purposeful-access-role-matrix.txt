@@ -1,0 +1,17 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 21: Assign Access Through Purposeful Groups
+Resource: Purposeful access role matrix
+Purpose: Plan, authorize, and record narrowly scoped lab role assignments without treating proposed grants as completed grants.
+
+Copy these columns into a worksheet: Purpose | Principal and type | Intended member or identity | Role | Assignment scope | Membership or identity owner | Reason | Approver | Review or removal point | Observed assignment | Checked on | Status.
+
+Proposed example rows:
+1. Routine resource administration | Security group: lab-rg-admins | Approved routine administrators only | Contributor | Dedicated training resource group | Record group owner | Manage lab resources without granting Azure roles | Record approver | Review at lab close | Leave blank until observed | Leave blank | Proposed.
+2. Resource review | Security group: lab-rg-reviewers | Approved reviewers only | Reader | Dedicated training resource group, or a narrower resource if sufficient | Record group owner | Inspect applicable lab resources | Record approver | Review at lab close | Leave blank until observed | Leave blank | Proposed.
+3. Dummy-input workload | Existing workload identity from inventory | Record exact service principal or managed identity | Storage Blob Data Reader | Exact dummy-input blob container | Record workload owner | Read required dummy input | Record approver | Review when workload is retired | Leave blank until observed | Leave blank | Pending until identity exists.
+4. Exercise access control | Security group: lab-access-controllers | Separately authorized controller only | Role Based Access Control Administrator | Exact dummy-input blob container | Record separate group owner | Control later authorized role changes at that container | Explicit approval required | Record a review or removal point | Leave blank until observed | Leave blank | Pending until approved.
+
+For each completed row, compare the principal, role, and scope shown under Access control (IAM) > Role assignments with the proposal. Record only what you observe. Check group membership separately. Mark an absent identity, missing approval, or unobserved assignment Pending; never infer success from a submitted form.
+
+Microsoft Learn references: https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal ; https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles ; https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview
+
+Verified course plan date: 2026-10-21

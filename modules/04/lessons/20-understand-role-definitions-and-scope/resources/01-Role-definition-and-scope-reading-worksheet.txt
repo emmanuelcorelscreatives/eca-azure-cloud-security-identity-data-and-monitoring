@@ -1,0 +1,21 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 20: Understand Role Definitions and Scope
+Resource: Role definition and scope reading worksheet
+Purpose: Record a read-only interpretation of a lab role and an existing assignment without making access changes.
+
+Subscription name and ID: __________
+Training resource group name and ID: __________
+Role definition examined: __________
+Relevant actions: __________
+Relevant dataActions: __________
+Relevant notActions or notDataActions, if any: __________
+Assignable scopes shown in definition: __________
+Principal shown in assignment: __________
+Assignment role: __________
+Assignment scope exactly as returned: __________
+Is that scope the resource group or a parent scope? __________
+Which resource beneath that scope are you considering? __________
+If the principal is a group, has membership of the test identity been established? __________
+Other assignments that may grant the operation: __________
+Conclusion about this operation and resource, with remaining checks: __________
+
+Verified course plan date: 2026-10-21

@@ -1,0 +1,56 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 5: Costs, Licensing and Lab Boundaries
+Resource: lab-cost-plan.txt
+Purpose: Record the lab’s priced assumptions, optional-feature decisions, budget alert, and cleanup commitment.
+
+LAB COST PLAN
+Estimate date:
+Subscription:
+Approved region:
+Billing currency:
+Cost owner:
+Lab end date:
+
+REGIONAL ESTIMATE — copy displayed prices from the Azure Pricing Calculator
+Service | Selected configuration | Monthly usage assumption | Displayed estimate | Notes
+VM compute, if needed | Region: ; Linux size: ; pay-as-you-go | Running hours: 20 | | Record why a VM is needed.
+Managed operating-system disk, if needed | Type: ; size: | Full month | | Retained disks can remain chargeable after VM deallocation.
+Public IP, if applicable | Type: | Duration: | | Check whether the design needs one.
+Outbound data transfer, if applicable | Destination: | Estimated volume: | | Mark unknown usage explicitly.
+Blob storage | Type: ; redundancy: | Capacity: ; transactions: | | Use synthetic data.
+Log Analytics | Selected pricing and retention: | Ingestion assumption: 1 GB/month | | Review actual ingestion and retention pricing.
+Other selected service or paid plan | | | |
+Total of displayed estimates:
+Estimate currency and date:
+Unmeasured usage or exclusions:
+Date to revise estimate:
+
+FEATURE AND LICENSING CHOICES
+Feature | Requirement or plan to confirm | Use in this lab? | Trial end date, if any | Owner and end-of-trial action
+Conditional Access | Appropriate Microsoft Entra licensing | | | 
+Microsoft Defender for Cloud paid plan | Selected plan and covered resources | | |
+Other optional feature | | | |
+
+BUDGET ALERT
+Scope and subscription:
+Monthly budget amount and currency:
+Actual-cost alert threshold:
+Notification recipient and response owner:
+Created or requested on:
+If alerted: compare actual cost with this estimate; identify active services; decide what to stop or remove; record the action.
+A budget alert warns; it does not cap spending or stop resources.
+
+TEARDOWN
+Scheduled date and time:
+Owner:
+Sanitized evidence to retain and approved location:
+Check VM, disks, IP addresses, storage, vault, workspace, and enabled paid plans or trials.
+Resources removed and date:
+Remaining resources, approval, and reason:
+Follow-up cost-check date and owner:
+
+References for live prices and setup:
+Azure Pricing Calculator: https://azure.microsoft.com/en-us/pricing/calculator/
+Azure budget guidance: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets
+Azure VM states and billing: https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing
+
+Verified course plan date: 2026-10-21

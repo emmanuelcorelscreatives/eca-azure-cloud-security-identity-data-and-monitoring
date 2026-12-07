@@ -1,0 +1,23 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 52: Create a Focused Monitoring Alert
+Resource: Focused Activity Log alert record
+Purpose: Record the rule's intended condition, scope, ownership, and expected notification behavior without treating configuration as a delivery test.
+
+Training subscription: ______
+Training storage account resource ID: ______
+Alert-rule resource group: ______
+Alert-rule name: training-storage-config-write, or chosen name: ______
+Signal source: Activity Log
+Operation to match: Microsoft.Storage/storageAccounts/write
+Event status: Succeeded
+Selected scope: the one training storage account identified above
+Severity chosen and reason: ______
+Action-group name: training-storage-change-email, or chosen name: ______
+Responsible responder's name: ______
+Agreed notification route: ______
+Description entered on the rule: ______
+Expected behavior: A matching successful storage-account configuration write is intended to raise an alert and invoke the selected action group.
+Planned benign event for a later test: an authorized edit to a tag on the scoped account. The rule matches the storage-account write operation, not tags alone.
+Configuration review: selected scope ______; operation ______; status ______; action group ______; enabled state ______.
+Notification delivery result: leave unrecorded until separately tested.
+
+Verified course plan date: 2026-10-21

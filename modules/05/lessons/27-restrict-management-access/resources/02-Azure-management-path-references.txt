@@ -1,0 +1,8 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 27: Restrict Management Access
+Resource: Azure management-path references
+Purpose: Provide product documentation for checking network security group behavior and evaluating the optional managed administration service.
+
+Microsoft Learn — Network security groups: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+Microsoft Learn — Azure Bastion overview: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+
+Verified course plan date: 2026-10-21

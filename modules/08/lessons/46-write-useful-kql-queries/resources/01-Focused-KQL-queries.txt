@@ -1,0 +1,40 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 46: Write Useful KQL Queries
+Resource: Focused KQL queries
+Purpose: Reusable query text and a schema-appropriate alternative when blob logs are not collected.
+
+Replace values inside angle brackets with your lab's actual values before running a query. Check the selected workspace, its available tables and columns, and the portal time range.
+
+Inspect available columns:
+AzureActivity | getschema
+StorageBlobLogs | getschema
+
+Query 1 — recent management operations for the training resource group:
+AzureActivity
+| where TimeGenerated >= ago(24h)
+| where ResourceGroup =~ "<training-resource-group>"
+| project TimeGenerated, Caller, OperationNameValue, ActivityStatusValue, _ResourceId, CorrelationId
+| order by TimeGenerated desc
+| take 50
+
+Query 2 — recorded blob reads grouped by authentication method and status code:
+Use the account resource ID without a trailing slash. Resource-specific logs may carry the blob service child resource ID; include that child scope rather than requiring exact account-only equality.
+StorageBlobLogs
+| where TimeGenerated >= ago(24h)
+| where _ResourceId =~ "<storage-account-resource-id>"
+    or _ResourceId startswith strcat("<storage-account-resource-id>", "/")
+| where OperationName =~ "GetBlob"
+| project TimeGenerated, AuthenticationType, StatusCode
+| summarize Requests = count(), Latest = max(TimeGenerated) by AuthenticationType, StatusCode
+| order by Requests desc
+
+If StorageBlobLogs is not available, use this as the second query instead. It groups management records; it does not report blob reads:
+AzureActivity
+| where TimeGenerated >= ago(24h)
+| where ResourceGroup =~ "<training-resource-group>"
+| project TimeGenerated, OperationNameValue, ActivityStatusValue
+| summarize Operations = count(), Latest = max(TimeGenerated) by OperationNameValue, ActivityStatusValue
+| order by Operations desc
+
+An empty result is not proof of no activity. Check the workspace, table, time selector, filter values, and whether the relevant source produced records.
+
+Verified course plan date: 2026-10-21

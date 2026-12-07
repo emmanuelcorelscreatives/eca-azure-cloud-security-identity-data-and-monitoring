@@ -1,0 +1,41 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 53: Test Notification and Triage Context
+Resource: alert-test-record.txt
+Purpose: Record the alert-condition test and notification-delivery test as separate observed results.
+
+Alert test record
+
+Rule and approved action
+Training resource:
+Alert rule:
+Rule scope and condition:
+Action group:
+Intended owner and notification method (omit private address):
+Approved benign action:
+Action time and time zone:
+
+1. Condition result
+Activity log event time:
+Resource ID:
+Operation name:
+Status:
+Caller, if available:
+Correlation ID, if available:
+Matching alert found? Yes / No / Pending
+Alert time and severity, if found:
+Observed condition result and evidence location:
+If no match, condition-versus-event comparison:
+
+2. Delivery result
+Action-group sample test time:
+Sample received by owner? Yes / No / Pending
+Notification for the actual firing received? Yes / No / Pending
+Receipt time and time zone, if received:
+Rule/resource/time match checked against the notification:
+Owner confirmation and evidence location:
+If pending or absent, next delivery check:
+
+Triage context
+What the recorded event establishes:
+What remains unknown about the reason for the action:
+
+Verified course plan date: 2026-10-21

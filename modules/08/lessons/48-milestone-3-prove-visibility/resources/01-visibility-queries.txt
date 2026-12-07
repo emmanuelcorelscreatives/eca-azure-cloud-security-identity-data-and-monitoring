@@ -1,0 +1,27 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 48: Milestone 3: Prove Visibility
+Resource: visibility-queries
+Purpose: Two focused Log Analytics queries to adapt to the student's known configuration change and dummy blob read.
+
+Replace the uppercase placeholders with your lab values. Change ago(7d) if your recorded action is older. If your known configuration change is not a diagnostic-setting write, replace the operation filter with the operation recorded for that action.
+
+Configuration change:
+let accountName = 'YOUR_STORAGE_ACCOUNT_NAME';
+AzureActivity
+| where TimeGenerated > ago(7d)
+| where OperationNameValue =~ 'Microsoft.Insights/diagnosticSettings/write'
+| where ResourceId contains strcat('/storageAccounts/', accountName)
+| project TimeGenerated, Caller, OperationNameValue, ActivityStatusValue, ResourceId, CorrelationId
+| order by TimeGenerated desc
+
+Dummy blob read:
+let accountName = 'YOUR_STORAGE_ACCOUNT_NAME';
+let blobName = 'YOUR_DUMMY_BLOB_NAME';
+StorageBlobLogs
+| where TimeGenerated > ago(7d)
+| where _ResourceId contains strcat('/storageAccounts/', accountName)
+| where OperationName =~ 'GetBlob'
+| where Uri contains blobName
+| project TimeGenerated, OperationName, StatusCode, AuthenticationType, RequesterObjectId, Uri, RequestIdHeader, _ResourceId
+| order by TimeGenerated desc
+
+Verified course plan date: 2026-10-21

@@ -1,0 +1,22 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 27: Restrict Management Access
+Resource: Temporary VM management-access record
+Purpose: Capture the pre-change state, recovery route, rule, connection tests, and cleanup without recording credentials.
+
+VM and resource group: ______
+Existing administration address or private path: ______
+Network interface and subnet: ______
+Network security groups attached at each level: ______
+Approved public source IPv4 address and /32 range: ______
+Existing relevant inbound rules, including broad allows and higher-priority denies: ______
+Saved pre-change NSG definition location: ______
+Authorized Azure management account and tested recovery route: ______
+Rule to add; NSG attachment; unused priority; intended expiry: ______
+Any existing broad rule to remove or tighten, its dependencies, and rollback details: ______
+Fresh approved-source connection — source, time, command, observed network result, observed login result: ______
+Fresh different-source connection — source, time, command, observed result: ______
+Effective-rule inspection after changes: ______
+Temporary-rule removal and final effective-rule inspection: ______
+Owner and final access decision: ______
+Do not place passwords, private SSH keys, or access tokens in this record.
+
+Verified course plan date: 2026-10-21

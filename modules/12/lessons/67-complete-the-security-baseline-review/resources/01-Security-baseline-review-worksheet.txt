@@ -1,0 +1,25 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 67: Complete the Security Baseline Review
+Resource: Security baseline review worksheet
+Purpose: Copy these starter rows into a spreadsheet and complete each judgment against the lab’s risk register and saved evidence.
+
+Control ID	Risk ID	Asset or path	Expected state	Observed state	Result	Evidence reference	Checked date	Owner	Follow-up
+INV-01	[Risk ID]	Training resource group and data flows	Inventory, endpoints, dependencies, and administrative paths match the reviewed lab						
+ID-01	[Risk ID]	Test-user authentication route	Applicable multifactor requirement and sign-in result match the identity baseline						
+ID-02	[Risk ID]	Routine and recovery administration	Separation and recovery-access design match the approved baseline						
+AU-01	[Risk ID]	Reviewer role and scope	Reviewer: Reader at training resource group; no broader Contributor or Owner grant						
+AU-02	[Risk ID]	Workload and blob authorization	Assignments match the role matrix; recorded allowed and denied tests match intended access						
+NET-01	[Risk ID]	Workload management path	Only the intended administrative path is reachable						
+NET-02	[Risk ID]	Storage and Key Vault client paths	Required paths work; unwanted paths remain restricted						
+ST-01	[Risk ID]	Storage anonymous access	Account and container settings match the baseline						
+ST-02	[Risk ID]	Storage transport and encryption	Secure-transfer and encryption settings match the baseline						
+ST-03	[Risk ID]	Dummy-blob recovery	Retention setting and recorded restore test support the intended recovery need						
+SEC-01	[Risk ID]	Key Vault authorization	Vault model and assignments match required secret access and recorded denial						
+SEC-02	[Risk ID]	Secret lifecycle	Rotation, consumer update, recovery, and retirement records match the baseline						
+TEL-01	[Risk ID]	Diagnostic routes and retention	Intended sources reach the workspace with recorded retention						
+TEL-02	[Risk ID]	Known configuration and data events	Each expected event has a source-specific evidence reference or a documented gap						
+TEL-03	[Risk ID]	Focused alert and notification	Condition test and notification-delivery test are recorded separately						
+TEL-04	[Risk ID]	Defender for Cloud coverage	Enabled plans and protected resource types match the recorded coverage decision						
+
+Complete one row per independently testable control. Replace [Risk ID] with identifiers from your register and add rows for additional in-scope risks. Result: Pass means observed state meets expected state with dated evidence; Fail means it conflicts; Exception means a deviation has an approved reason, affected risk, compensating control, decision owner, review date, and follow-up. For missing evidence, leave the result unconfirmed and assign an evidence-gathering follow-up rather than marking Pass. Evidence references should identify saved, sanitized observations or tests; never copy secret values into this sheet.
+
+Verified course plan date: 2026-10-21

@@ -1,0 +1,48 @@
+Azure Cloud Security: Identity, Data and Monitoring — Lesson 47: Build an Event Timeline
+Resource: Common-schema event timeline query
+Purpose: Combine available Azure control-plane, Microsoft Entra sign-in, and blob data-access records into one time-ordered result.
+
+let WindowStart = ago(24h);
+let WindowEnd = now();
+union isfuzzy=true
+(
+    AzureActivity
+    | where TimeGenerated between (WindowStart .. WindowEnd)
+    | project EventTimeUtc=TimeGenerated, IngestedAt=ingestion_time(),
+        Source="AzureActivity",
+        Actor=tostring(Caller),
+        Operation=tostring(OperationNameValue),
+        Result=tostring(ActivityStatusValue),
+        Resource=coalesce(tostring(_ResourceId), tostring(ResourceId)),
+        CorrelationId=tostring(CorrelationId),
+        EventId=tostring(EventDataId)
+),
+(
+    SigninLogs
+    | where TimeGenerated between (WindowStart .. WindowEnd)
+    | project EventTimeUtc=TimeGenerated, IngestedAt=ingestion_time(),
+        Source="SigninLogs",
+        Actor=tostring(UserPrincipalName),
+        Operation="Sign-in",
+        Result=iff(ResultType == "0", "Success", strcat("Failure: ", ResultDescription)),
+        Resource=tostring(ResourceDisplayName),
+        CorrelationId=tostring(CorrelationId),
+        EventId=tostring(Id)
+),
+(
+    StorageBlobLogs
+    | where TimeGenerated between (WindowStart .. WindowEnd)
+    | project EventTimeUtc=TimeGenerated, IngestedAt=ingestion_time(),
+        Source="StorageBlobLogs",
+        Actor=coalesce(tostring(RequesterObjectId), tostring(RequesterUserName), tostring(CallerIpAddress)),
+        Operation=tostring(OperationName),
+        Result=strcat(tostring(StatusCode), " ", tostring(StatusText)),
+        Resource=tostring(Uri),
+        CorrelationId="",
+        EventId=tostring(RequestIdHeader)
+)
+| extend IngestionDelay=IngestedAt - EventTimeUtc
+| order by EventTimeUtc asc
+| project EventTimeUtc, IngestedAt, IngestionDelay, Source, Actor, Operation, Result, Resource, CorrelationId, EventId
+
+Verified course plan date: 2026-10-21
